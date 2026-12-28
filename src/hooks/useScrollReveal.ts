@@ -19,11 +19,11 @@ export function useScrollReveal(scope?: string) {
           {
             y: 0,
             opacity: 1,
-            duration: 0.55,
+            duration: 0.4,
             ease: 'power2.out',
             scrollTrigger: {
               trigger: node,
-              start: 'top 90%',
+              start: 'top 96%',
               once: true,
             },
           },

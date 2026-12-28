@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Inter+Tight:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;500;600;700&family=Anek+Gujarati:wght@400;500;600;700&family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -36,9 +36,19 @@ body {
     radial-gradient(circle at 90% 10%, rgba(216, 128, 77, 0.05), transparent 18%),
     linear-gradient(180deg, #ffffff 0%, #f8fcfc 100%);
   color: hsl(var(--text));
-  font-family: Inter, system-ui, sans-serif;
+  font-family: 'Inter', system-ui, sans-serif;
   scrollbar-color: hsl(var(--brand-400)) hsl(var(--panel));
   scrollbar-width: thin;
+}
+
+html[lang='hi'] body,
+html[lang='hi'] .font-display {
+  font-family: 'Anek Devanagari', 'Inter', system-ui, sans-serif;
+}
+
+html[lang='gu'] body,
+html[lang='gu'] .font-display {
+  font-family: 'Anek Gujarati', 'Inter', system-ui, sans-serif;
 }
 
 ::selection {

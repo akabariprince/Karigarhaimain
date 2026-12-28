@@ -34,6 +34,7 @@ export function SiteShell({ children }: SiteShellProps) {
         initial={reduced ? false : { opacity: 0.98 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.35 }}
+        className="relative z-0"
       >
         {children}
       </motion.main>
@@ -49,7 +50,7 @@ export function SiteShell({ children }: SiteShellProps) {
           exit={{ opacity: 0, x: -18, scale: 0.94 }}
           transition={{ duration: 0.22, ease: 'easeOut' }}
           className={cn(
-            'fixed bottom-5 left-5 z-[140] grid h-10 w-10 place-items-center rounded-full border border-emerald-400/20 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-soft backdrop-blur-xl',
+            'fixed bottom-4 left-4 z-[140] grid h-9 w-9 place-items-center rounded-full border border-emerald-400/20 bg-gradient-to-br from-emerald-500 to-emerald-600 text-white shadow-soft backdrop-blur-xl sm:bottom-5 sm:left-5 sm:h-10 sm:w-10',
             'hover:-translate-y-0.5',
           )}
           title="WhatsApp support"
@@ -67,7 +68,7 @@ export function SiteShell({ children }: SiteShellProps) {
             exit={{ opacity: 0, y: 18, scale: 0.94 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
             className={cn(
-              'fixed bottom-5 right-5 z-[140] grid h-10 w-10 place-items-center rounded-full bg-brand-500 text-white shadow-soft backdrop-blur-xl',
+              'fixed bottom-4 right-4 z-[140] grid h-9 w-9 place-items-center rounded-full bg-brand-500 text-white shadow-soft backdrop-blur-xl sm:bottom-5 sm:right-5 sm:h-10 sm:w-10',
               'hover:-translate-y-0.5',
             )}
             aria-label="Move to top"

@@ -1,33 +1,35 @@
 import type { ComponentType } from 'react';
 import { ArrowUpRight, Mail, PhoneCall, PlayCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../../context/LanguageContext';
 import { WhatsAppMark } from '../shared/WhatsAppMark';
 
-const footerLinks = {
-  Company: [
-    ['About Us', '/about'],
-    ['How It Works', '/how-it-works'],
-    ['Services', '/services'],
-    ['Blog', '/blog'],
-  ],
-  Users: [
-    ['Post a Service', '/contact'],
-    ['Join as Provider', '/for-professionals'],
-    ['Pricing', '/pricing'],
-    ['Trust and Safety', '/trust-and-safety'],
-    ['FAQ', '/faq'],
-  ],
-  Legal: [
-    ['Terms', '/terms-of-service'],
-    ['Privacy', '/privacy-policy'],
-    ['Cookies', '/cookie-policy'],
-  ],
-};
-
 export function Footer() {
+  const { t } = useLanguage();
+
+  const footerLinks = {
+    [t.footer.company]: [
+      [t.nav.about, '/about'],
+      [t.nav.howItWorks, '/how-it-works'],
+      [t.nav.services, '/services'],
+      [t.nav.blog, '/blog'],
+    ],
+    [t.footer.users]: [
+      [t.nav.contact, '/contact'],
+      [t.nav.forProfessionals, '/for-professionals'],
+      [t.nav.pricing, '/pricing'],
+      [t.nav.trustAndSafety, '/trust-and-safety'],
+      [t.nav.faq, '/faq'],
+    ],
+    [t.footer.legal]: [
+      ['Terms', '/terms-of-service'],
+      ['Privacy', '/privacy-policy'],
+      ['Cookies', '/cookie-policy'],
+    ],
+  };
   return (
-    <footer className="relative mt-24 border-t border-line bg-panel/60">
-      <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
+    <footer className="relative mt-12 border-t border-line bg-panel/60 sm:mt-20 lg:mt-24">
+      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-5 sm:py-14 lg:px-8 lg:py-16">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
           <div className="space-y-6">
             <div className="flex items-center gap-3">
@@ -38,9 +40,7 @@ export function Footer() {
                 </p>
               </div>
             </div>
-            <p className="max-w-xl text-sm leading-7 text-muted">
-              Modular frontend architecture, premium motion, and scalable page templates built for the full website.
-            </p>
+            <p className="max-w-xl text-sm leading-7 text-muted">{t.footer.tagline}</p>
             <div className="flex flex-wrap gap-3">
               <IconButton href="mailto:hello@karigarhai.com" icon={Mail} label="hello@karigarhai.com" />
               <IconButton href="tel:+919099807800" icon={PhoneCall} label="+91 9099 807 800" />
@@ -67,8 +67,8 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
-          <p>Copyright 2026 KarigarHai. Developed by Astitva Technologies. All rights reserved.</p>
-          <p>Made in India</p>
+          <p>{t.footer.copyright}</p>
+          <p>{t.footer.madeIn}</p>
         </div>
       </div>
     </footer>

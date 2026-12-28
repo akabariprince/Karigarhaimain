@@ -1,13 +1,22 @@
 import { ArrowRight, ChevronDown, Menu, X } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { premiumNav } from '../../data/routes';
+import { useLanguage } from '../../context/LanguageContext';
+import { languageOptions } from '../../data/translations';
 import { cn } from '../../lib/cn';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const { lang, setLang, t } = useLanguage();
+
+  const navItems = [
+    { label: t.nav.howItWorks, href: '/how-it-works' },
+    { label: t.nav.services, href: '/services' },
+    { label: t.nav.about, href: '/about' },
+    { label: t.nav.blog, href: '/blog' },
+  ];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 10);
@@ -23,8 +32,8 @@ export function Navbar() {
   const navClass = useMemo(
     () =>
       cn(
-        'fixed left-0 right-0 top-0 z-[120] transition-all duration-300',
-        scrolled ? 'border-b border-line bg-panel/85 backdrop-blur-2xl' : 'bg-transparent',
+        'fixed left-0 right-0 top-0 z-[150] transition-all duration-300',
+        scrolled ? 'border-b border-line bg-panel/92 backdrop-blur-2xl' : 'bg-transparent',
       ),
     [scrolled],
   );
@@ -43,7 +52,7 @@ export function Navbar() {
           </Link>
 
           <nav className="ml-8 hidden flex-1 items-center gap-1 xl:flex">
-            {premiumNav.map((item) => (
+            {navItems.map((item) => (
               <NavLink key={item.href} href={item.href} active={location.pathname === item.href}>
                 {item.label}
               </NavLink>
@@ -51,12 +60,35 @@ export function Navbar() {
           </nav>
 
           <div className="ml-auto hidden items-center gap-3 md:flex">
-            <Link
-              className="rounded-full bg-gradient-to-r from-brand-500 to-brand-600 px-5 py-2.5 text-sm font-medium text-white shadow-soft transition-transform hover:-translate-y-0.5"
-              to="/contact"
+            <div
+              role="group"
+              aria-label="Language selector"
+              className="inline-flex items-center rounded-full border border-line bg-panel/90 p-1 shadow-sm"
             >
-              Download App
-            </Link>
+              {languageOptions.map((opt) => (
+                <button
+                  key={opt.code}
+                  type="button"
+                  onClick={() => setLang(opt.code)}
+                  className={cn(
+                    'rounded-full px-2.5 py-1 text-xs font-medium transition',
+                    lang === opt.code
+                      ? 'bg-brand-500 text-white'
+                      : 'text-muted hover:text-text',
+                  )}
+                >
+                  {opt.short}
+                </button>
+              ))}
+            </div>
+            <a
+              className="rounded-full bg-gradient-to-r from-brand-500 to-brand-600 px-5 py-2.5 text-sm font-medium text-white shadow-soft transition-transform hover:-translate-y-0.5"
+              href="https://play.google.com/store/apps/details?id=com.karigar.hai"
+              target="_blank"
+              rel="noreferrer"
+            >
+              {t.nav.downloadApp}
+            </a>
           </div>
 
           <button
@@ -92,6 +124,19 @@ function NavLink({ href, active, children }: { href: string; active?: boolean; c
 }
 
 function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { lang, setLang, t } = useLanguage();
+  const mobileLinks = [
+    { label: t.nav.howItWorks, href: '/how-it-works' },
+    { label: t.nav.services, href: '/services' },
+    { label: t.nav.about, href: '/about' },
+    { label: t.nav.blog, href: '/blog' },
+    { label: t.nav.forProfessionals, href: '/for-professionals' },
+    { label: t.nav.pricing, href: '/pricing' },
+    { label: t.nav.trustAndSafety, href: '/trust-and-safety' },
+    { label: t.nav.faq, href: '/faq' },
+    { label: t.nav.contact, href: '/contact' },
+  ];
+
   return (
     <>
       <div
@@ -100,7 +145,7 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
       />
       <aside
         className={cn(
-          'fixed right-0 top-0 z-[130] h-full w-[92vw] max-w-sm border-l border-white/40 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(243,248,248,0.92))] p-5 shadow-[0_24px_80px_rgba(7,19,22,0.18)] backdrop-blur-[30px] transition-all duration-300 xl:hidden',
+          'fixed right-0 top-0 z-[130] flex h-full w-[92vw] max-w-sm flex-col overflow-y-auto border-l border-white/40 bg-[linear-gradient(180deg,rgba(255,255,255,0.97),rgba(243,248,248,0.94))] p-5 shadow-[0_24px_80px_rgba(7,19,22,0.18)] backdrop-blur-[30px] transition-all duration-300 xl:hidden',
           open ? 'translate-x-0 opacity-100 visible' : 'translate-x-[calc(100%+24px)] opacity-0 invisible',
         )}
       >
@@ -111,16 +156,38 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
               <span className="text-brand-500">Hai</span>
             </span>
           </div>
-          <button onClick={onClose} className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full border border-white/70 bg-white/95 backdrop-blur-xl">
+          <button
+            onClick={onClose}
+            aria-label="Close menu"
+            className="absolute right-5 top-5 grid h-10 w-10 place-items-center rounded-full border border-white/70 bg-white/95 backdrop-blur-xl"
+          >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="mt-6 space-y-2">
-          {premiumNav.map((item) => (
+        <div className="mt-4 flex items-center gap-1.5 rounded-2xl border border-line bg-white/90 p-1.5">
+          {languageOptions.map((opt) => (
+            <button
+              key={opt.code}
+              type="button"
+              onClick={() => setLang(opt.code)}
+              className={cn(
+                'flex-1 rounded-xl py-2 text-xs font-medium transition',
+                lang === opt.code
+                  ? 'bg-brand-500 text-white shadow-sm'
+                  : 'text-muted hover:text-text',
+              )}
+            >
+              {opt.label}
+            </button>
+          ))}
+        </div>
+        <div className="mt-4 space-y-2">
+          {mobileLinks.map((item) => (
             <Link
               key={item.href}
               to={item.href}
-              className="flex items-center justify-between rounded-2xl border border-white/70 bg-white/92 px-4 py-4 text-base font-medium text-text transition hover:-translate-y-0.5 hover:bg-white hover:shadow-soft"
+              onClick={onClose}
+              className="flex items-center justify-between rounded-2xl border border-white/70 bg-white/92 px-4 py-3.5 text-sm font-medium text-text transition hover:-translate-y-0.5 hover:bg-white hover:shadow-soft"
             >
               {item.label}
               <ArrowRight className="h-4 w-4 text-brand-500" />
@@ -129,12 +196,15 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
         </div>
         <div className="mt-6 rounded-[1.5rem] border border-white/70 bg-white/92 p-4 backdrop-blur-xl">
           <p className="text-xs uppercase tracking-[0.28em] text-muted">Quick action</p>
-          <Link
-            to="/contact"
+          <a
+            href="https://play.google.com/store/apps/details?id=com.karigar.hai"
+            target="_blank"
+            rel="noreferrer"
+            onClick={onClose}
             className="mt-3 inline-flex w-full items-center justify-center rounded-2xl bg-brand-500 px-4 py-3 text-sm font-medium text-white transition hover:-translate-y-0.5 hover:bg-brand-600"
           >
-            Download App
-          </Link>
+            {t.nav.downloadApp}
+          </a>
         </div>
       </aside>
     </>
