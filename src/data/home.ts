@@ -1,90 +1,10 @@
-import {
-  Building2,
-  Drill,
-  Hammer,
-  Paintbrush,
-  ShieldCheck,
-  Sparkles,
-  Waves,
-  Wrench,
-} from 'lucide-react';
-import type { ComponentType } from 'react';
-import { siteMedia } from './media';
-
-type IconType = ComponentType<{ className?: string }>;
-
-export const statItems = [
+﻿export const statItems = [
   '5–50 KM Smart Match Radius',
   'Aadhaar & PAN KYC Verified',
   '6-Digit Start OTP Security',
   'After-Work Photo Approval',
   'Itemized PDF Invoices',
   'English · Hindi · Gujarati',
-];
-
-export const categoryItems: {
-  label: string;
-  subcategories: string;
-  tag: string;
-  image: string;
-  icon: IconType;
-}[] = [
-  {
-    label: 'Electrician',
-    subcategories: 'Short circuit repair, fan & switchboard, wiring',
-    tag: 'Most booked',
-    image: siteMedia.electrician,
-    icon: Sparkles,
-  },
-  {
-    label: 'Plumber',
-    subcategories: 'Leakage fix, pipe fitting, bathroom & tap setup',
-    tag: 'Same-day',
-    image: siteMedia.plumber,
-    icon: Waves,
-  },
-  {
-    label: 'AC & Appliance',
-    subcategories: 'AC repair, gas refill, washing machine & fridge',
-    tag: 'Seasonal',
-    image: siteMedia.electrician,
-    icon: Drill,
-  },
-  {
-    label: 'Painter',
-    subcategories: 'Interior walls, waterproofing, texture & touch-ups',
-    tag: 'Fixed / Daily',
-    image: siteMedia.painter,
-    icon: Paintbrush,
-  },
-  {
-    label: 'Carpenter',
-    subcategories: 'Furniture repair, door locks, modular fittings',
-    tag: 'Custom quote',
-    image: siteMedia.painter,
-    icon: Hammer,
-  },
-  {
-    label: 'Home Cleaner',
-    subcategories: 'Deep cleaning, kitchen & bath sanitization',
-    tag: 'Verified crew',
-    image: siteMedia.cleaner,
-    icon: ShieldCheck,
-  },
-  {
-    label: 'Gardener',
-    subcategories: 'Lawn care, pruning, terrace garden upkeep',
-    tag: 'Flexible',
-    image: siteMedia.gardener,
-    icon: Wrench,
-  },
-  {
-    label: 'Commercial & More',
-    subcategories: 'Office maintenance, solar & multi-day projects',
-    tag: '20+ trades',
-    image: siteMedia.team,
-    icon: Building2,
-  },
 ];
 
 export const featureItems = [
@@ -185,7 +105,7 @@ export const roleHighlights = {
     bullets: [
       'Saved addresses & GPS map pinning for any home or office job',
       'Quote breakdown: labor cost, inspection fee, warranty & availability',
-      'Mid-job extra material approvals — approve or decline before spending',
+      'Mid-job extra material approvals, approve or decline before spending',
       'Wallet, refund tracking, itemized PDF invoices & dispute support',
     ],
     ctaLabel: 'Explore Customer Flow',
@@ -209,7 +129,7 @@ export const roleHighlights = {
     badge: 'Platform Governance',
     title: 'Every KYC check, dispute, and payout overseen by Admin.',
     description:
-      'A dedicated 2FA-secured operations portal keeps the marketplace clean—verifying provider documents, moderating disputes, and tracking city-level health.',
+      'A dedicated 2FA-secured operations portal keeps the marketplace clean, verifying provider documents, moderating disputes, and tracking city-level health.',
     bullets: [
       'Provider KYC queue: Aadhaar, PAN & bank verification with rejection feedback',
       'Support & dispute resolution desk linked directly to active jobs',
@@ -228,7 +148,7 @@ export const faqPreviewItems = [
   },
   {
     q: 'How are service providers verified on KarigarHai?',
-    a: 'Every provider completes a guided multi-step onboarding including professional trade profile, Aadhaar verification, PAN card verification, and bank account details—reviewed and approved by an Administrator before they can bid.',
+    a: 'Every provider completes a guided multi-step onboarding including professional trade profile, Aadhaar verification, PAN card verification, and bank account details, reviewed and approved by an Administrator before they can bid.',
   },
   {
     q: 'What is the 6-digit Start OTP and why does it matter?',

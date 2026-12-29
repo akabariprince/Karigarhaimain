@@ -1,6 +1,5 @@
-import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { cn } from '../../lib/cn';
 
 type FaqItem = {
@@ -10,47 +9,58 @@ type FaqItem = {
 
 export function FaqAccordion({ items }: { items: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const baseId = useId();
 
   return (
-    <div className="mt-8 space-y-3">
+    <div className="mt-6 divide-y divide-line border-y border-line">
       {items.map((item, idx) => {
         const isOpen = openIndex === idx;
+        const buttonId = `${baseId}-q${idx}`;
+        const panelId = `${baseId}-a${idx}`;
         return (
-          <div
-            key={item.q}
-            className={cn(
-              'overflow-hidden rounded-[1.5rem] border transition-colors',
-              isOpen ? 'border-brand-200 bg-brand-50/40' : 'border-line bg-bg',
-            )}
-          >
+          <div key={item.q}>
             <button
+              id={buttonId}
               type="button"
               onClick={() => setOpenIndex(isOpen ? null : idx)}
               aria-expanded={isOpen}
-              className="flex w-full items-center justify-between gap-4 p-4 text-left"
+              aria-controls={panelId}
+              className="group flex w-full items-center justify-between gap-4 py-5 text-left"
             >
-              <span className="text-sm font-medium text-text">{item.q}</span>
-              <motion.span
-                animate={{ rotate: isOpen ? 180 : 0 }}
-                transition={{ duration: 0.2 }}
-                className="shrink-0 text-brand-500"
+              <span
+                className={cn(
+                  'text-base font-semibold leading-6 transition-colors group-hover:text-brand-600',
+                  isOpen ? 'text-brand-600' : 'text-text',
+                )}
+              >
+                {item.q}
+              </span>
+              <span
+                className={cn(
+                  'grid h-9 w-9 shrink-0 place-items-center rounded-full transition duration-300 ease-smooth',
+                  isOpen
+                    ? 'rotate-180 bg-brand-500 text-white'
+                    : 'bg-brand-50 text-brand-500 group-hover:bg-brand-100',
+                )}
               >
                 <ChevronDown className="h-4 w-4" />
-              </motion.span>
+              </span>
             </button>
-            <AnimatePresence initial={false}>
-              {isOpen ? (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="px-4 pb-4 text-sm leading-7 text-muted">{item.a}</p>
-                </motion.div>
-              ) : null}
-            </AnimatePresence>
+            {/* Closed answers stay in the DOM (crawlable, animatable) but are inert. */}
+            <div
+              id={panelId}
+              role="region"
+              aria-labelledby={buttonId}
+              inert={!isOpen}
+              className={cn(
+                'grid transition-[grid-template-rows,opacity] duration-300 ease-smooth',
+                isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0',
+              )}
+            >
+              <div className="overflow-hidden">
+                <p className="max-w-[68ch] pb-6 pr-12 text-base leading-7 text-muted">{item.a}</p>
+              </div>
+            </div>
           </div>
         );
       })}

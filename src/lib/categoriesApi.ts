@@ -26,9 +26,13 @@ type ApiResponse<T> = {
   data: T;
 };
 
+// On a developer machine requests stay same-origin and go through the Vite proxy (see vite.config.ts).
+const isLocal =
+  import.meta.env.DEV || ['localhost', '127.0.0.1'].includes(window.location.hostname);
+
 const API_BASE =
   (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ||
-  'http://localhost:9090';
+  (isLocal ? 'http://localhost:9090/api/v1' : 'https://api.karigarhai.com');
 
 async function requestJson<T>(path: string, signal?: AbortSignal): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {

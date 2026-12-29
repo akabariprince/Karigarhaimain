@@ -1,4 +1,4 @@
-export type Lang = 'en' | 'hi' | 'gu';
+﻿export type Lang = 'en' | 'hi' | 'gu';
 
 export const languageOptions: { code: Lang; label: string; short: string }[] = [
   { code: 'en', label: 'English', short: 'EN' },
@@ -8,6 +8,7 @@ export const languageOptions: { code: Lang; label: string; short: string }[] = [
 
 const en = {
   nav: {
+    skipToContent: 'Skip to content',
     howItWorks: 'How It Works',
     services: 'Services',
     about: 'About',
@@ -21,7 +22,7 @@ const en = {
   },
   footer: {
     tagline:
-      'End-to-end local and home services marketplace connecting customers with Aadhaar & PAN verified karigars—backed by Start OTP, photo approval, and itemized invoices.',
+      'End-to-end local and home services marketplace connecting customers with Aadhaar & PAN verified karigars, backed by Start OTP, photo approval, and itemized invoices.',
     company: 'Company',
     users: 'Users',
     legal: 'Legal',
@@ -47,7 +48,7 @@ const en = {
     hiwEyebrow: 'How It Works',
     hiwTitle: 'Get your work done in 3 simple steps',
     hiwDesc:
-      'Every job follows a structured, transparent flow—from posting with photos and exact GPS location to Start OTP and photo approval.',
+      'Every job follows a structured, transparent flow, from posting with photos and exact GPS location to Start OTP and photo approval.',
     steps: [
       {
         title: 'Post Your Requirement',
@@ -66,7 +67,7 @@ const en = {
     fiveStepTitle: 'Everything needed for accurate local quotes',
     seeWalkthrough: 'See full walkthrough',
     whyEyebrow: 'Why India Trusts KarigarHai',
-    whyTitle: 'Built for trust, clarity, and on-site accountability',
+    whyTitle: 'Built for trust, clarity, and on‑site accountability',
     exploreStory: 'Explore our story',
     providerEyebrow: 'For Service Providers',
     providerTitle: 'Your radius, your schedule, direct bank payouts.',
@@ -81,7 +82,7 @@ const en = {
     bannerEyebrow: 'KarigarHai Mobile App',
     bannerTitle: 'Take control from your phone',
     bannerDesc:
-      'Post 5-step service requests with photos, compare nearby bids, share your 6-digit Start OTP, and download itemized PDF invoices—in English, Hindi, or Gujarati.',
+      'Post 5-step service requests with photos, compare nearby bids, share your 6-digit Start OTP, and download itemized PDF invoices, in English, Hindi, or Gujarati.',
     downloadAndroid: 'Download for Android',
     openWebApp: 'Open Web App',
     guidesEyebrow: 'Guides & Insights',
@@ -103,10 +104,61 @@ const en = {
     ],
     faqs: [
       { q: 'How do I post a service request and get quotes?', a: 'Use the 5-step flow: pick a category, add job details & photos with urgency, choose Fixed/Hourly/Daily budget, pin your exact location on the map, and submit.' },
-      { q: 'How are service providers verified on KarigarHai?', a: 'Every provider completes Aadhaar, PAN, and bank account verification—reviewed and approved by an Administrator before they can bid.' },
+      { q: 'How are service providers verified on KarigarHai?', a: 'Every provider completes Aadhaar, PAN, and bank account verification, reviewed and approved by an Administrator before they can bid.' },
       { q: 'What is the 6-digit Start OTP and why does it matter?', a: 'Once you complete online checkout, your job unlocks a unique 6-digit Start OTP. Share it with the provider only when they arrive on-site.' },
       { q: 'What happens if extra parts or materials are needed mid-job?', a: 'Providers submit an Extra Material Request with item details and cost, which you can approve or decline directly from your job screen.' },
       { q: 'Which languages does the app support?', a: 'Customers and Service Providers can switch app language anytime between English, Hindi, and Gujarati in Settings.' },
+    ],
+  },
+  ui: {
+    viewAll: 'View all services',
+    services: 'services',
+    categories: 'categories',
+    loadError: 'We could not load the services right now.',
+    retry: 'Try again',
+    noMatch: 'No matching services found',
+    noMatchHint: 'Check the spelling or try a broader word such as cleaning or repair.',
+    clear: 'Clear search',
+    sortBy: 'Sort by',
+    sortPopular: 'Popular',
+    sortName: 'A to Z',
+    postJob: 'Post a job',
+    showServices: 'Show services',
+    hideServices: 'Hide services',
+    postRequest: 'Post a request',
+    joinProvider: 'Join as a provider',
+    readGuides: 'Read all guides',
+    allFaqs: 'See all questions',
+    step: 'Step',
+    sampleQuotes: 'Sample quotes',
+    labor: 'Labor',
+    inspection: 'Inspection',
+    warranty: '30-day warranty',
+    accept: 'Accept',
+    shareOtp: 'Share this on arrival',
+    workStarted: 'Work started',
+    scanQr: 'Scan to get the app on Google Play',
+    forCustomers: 'For customers',
+    forKarigars: 'For karigars',
+    customerPoints: [
+      'Post a request in 5 steps with photos and a map pin',
+      'Compare labor, inspection fee and warranty side by side',
+      'Chat, negotiate and approve extra materials in one place',
+      'Keep every invoice and refund in your wallet',
+    ],
+    karigarPoints: [
+      'See jobs near you with distance and budget',
+      'Send bids and follow each one until it is accepted',
+      'Set your radius, weekly slots and availability',
+      'Withdraw earnings to your verified bank account',
+    ],
+    whyItems: [
+      ['Verified before the first bid', 'Every karigar passes Aadhaar, PAN and bank checks reviewed by an administrator.'],
+      ['Quotes you can compare', 'Labor, inspection fee and warranty are listed separately in every bid.'],
+      ['Negotiate before you accept', 'Ask for a revised price or chat one to one until the terms suit you.'],
+      ['Work starts with your OTP', 'Only the 6-digit Start OTP you share on arrival can start the job.'],
+      ['No surprise costs', 'Extra materials need your approval in the app before anything is added.'],
+      ['Help in your language', 'Use the app and raise support tickets in English, Hindi or Gujarati.'],
     ],
   },
   lifecycle: {
@@ -123,14 +175,14 @@ const en = {
     howItWorks: {
       eyebrow: 'How It Works · Complete Flow',
       title: 'Booking, Start OTP, Tracking, Completion.',
-      desc: 'Our end-to-end service journey is built like a clear product walkthrough—connecting 5-step requests, transparent bids, Start OTP check-ins, and completion photo sign-off.',
+      desc: 'Our end-to-end service journey is built like a clear product walkthrough, connecting 5-step requests, transparent bids, Start OTP check-ins, and completion photo sign-off.',
       cta1: 'Start Booking',
       cta2: 'Browse Services',
     },
     services: {
       eyebrow: 'Service Directory',
       title: 'Explore local trades & specialized home services.',
-      desc: 'Browse main categories and drill down into specific subcategories like AC Repair, Fan Repair, or Short Circuit Repair—with clear inclusions, urgency levels, and transparent quotes.',
+      desc: 'Browse main categories and drill down into specific subcategories like AC Repair, Fan Repair, or Short Circuit Repair, with clear inclusions, urgency levels, and transparent quotes.',
       searchPlaceholder: 'Search category or service (e.g. AC Repair, Plumbing)...',
     },
     professionals: {
@@ -143,12 +195,12 @@ const en = {
     about: {
       eyebrow: '+ Company Story',
       title: 'Why this platform exists, what problem it solves, and where it is going.',
-      desc: 'KarigarHai bridges the gap between households needing dependable local work and skilled tradespeople—built on verified identities, transparent quotes, and Start OTP accountability.',
+      desc: 'KarigarHai bridges the gap between households needing dependable local work and skilled tradespeople, built on verified identities, transparent quotes, and Start OTP accountability.',
     },
     trust: {
       eyebrow: 'Trust & Safety',
       title: 'Verified identities, Start OTP & photo-backed completion.',
-      desc: 'Every stage of a KarigarHai booking includes built-in safeguards—from Admin-reviewed provider KYC to on-site OTP check-ins and completion photo approvals.',
+      desc: 'Every stage of a KarigarHai booking includes built-in safeguards, from Admin-reviewed provider KYC to on-site OTP check-ins and completion photo approvals.',
     },
     faq: {
       eyebrow: 'Help & FAQ Hub',
@@ -159,7 +211,7 @@ const en = {
     pricing: {
       eyebrow: 'Transparent Pricing & Invoices',
       title: 'Clear quotes, zero surprise charges, itemized PDFs.',
-      desc: 'Set your own budget style—Fixed, Hourly, or Daily—compare itemized provider bids, negotiate before paying, and get an itemized PDF invoice after checkout.',
+      desc: 'Set your own budget style, Fixed, Hourly, or Daily, compare itemized provider bids, negotiate before paying, and get an itemized PDF invoice after checkout.',
     },
     blog: {
       eyebrow: 'Guides & Editorial',
@@ -170,13 +222,14 @@ const en = {
     contact: {
       eyebrow: 'Help & Support',
       title: 'Reach KarigarHai support in minutes.',
-      desc: 'Get help with bookings, Start OTP, provider KYC verification, wallet refunds, or partnerships—available in English, Hindi, and Gujarati.',
+      desc: 'Get help with bookings, Start OTP, provider KYC verification, wallet refunds, or partnerships, available in English, Hindi, and Gujarati.',
     },
   },
 };
 
 const hi: typeof en = {
   nav: {
+    skipToContent: 'मुख्य सामग्री पर जाएं',
     howItWorks: 'यह कैसे काम करता है',
     services: 'सेवाएं',
     about: 'हमारे बारे में',
@@ -190,7 +243,7 @@ const hi: typeof en = {
   },
   footer: {
     tagline:
-      'आधार और पैन सत्यापित कारीगरों को ग्राहकों से जोड़ने वाला स्थानीय सेवा मार्केटप्लेस—स्टार्ट OTP, फोटो अप्रूवल और आइटमाइज्ड इनवॉइस के साथ।',
+      'आधार और पैन सत्यापित कारीगरों को ग्राहकों से जोड़ने वाला स्थानीय सेवा मार्केटप्लेस, स्टार्ट OTP, फोटो अप्रूवल और आइटमाइज्ड इनवॉइस के साथ।',
     company: 'कंपनी',
     users: 'उपयोगकर्ता',
     legal: 'कानूनी',
@@ -216,7 +269,7 @@ const hi: typeof en = {
     hiwEyebrow: 'प्रक्रिया',
     hiwTitle: '3 आसान चरणों में अपना काम पूरा करें',
     hiwDesc:
-      'हर बुकिंग एक स्पष्ट और पारदर्शी प्रक्रिया का पालन करती है—फोटो व GPS पिन से लेकर Start OTP और फोटो अप्रूवल तक।',
+      'हर बुकिंग एक स्पष्ट और पारदर्शी प्रक्रिया का पालन करती है, फोटो व GPS पिन से लेकर Start OTP और फोटो अप्रूवल तक।',
     steps: [
       {
         title: 'अपनी आवश्यकता पोस्ट करें',
@@ -250,7 +303,7 @@ const hi: typeof en = {
     bannerEyebrow: 'KarigarHai मोबाइल ऐप',
     bannerTitle: 'अपने फोन से सब कुछ नियंत्रित करें',
     bannerDesc:
-      'फोटो के साथ 5-चरण अनुरोध पोस्ट करें, बोलियां तुलना करें, Start OTP साझा करें और PDF इनवॉइस डाउनलोड करें—अंग्रेजी, हिन्दी या गुजराती में।',
+      'फोटो के साथ 5-चरण अनुरोध पोस्ट करें, बोलियां तुलना करें, Start OTP साझा करें और PDF इनवॉइस डाउनलोड करें, अंग्रेजी, हिन्दी या गुजराती में।',
     downloadAndroid: 'Android के लिए डाउनलोड करें',
     openWebApp: 'वेब ऐप खोलें',
     guidesEyebrow: 'गाइड और सुझाव',
@@ -271,10 +324,61 @@ const hi: typeof en = {
     ],
     faqs: [
       { q: 'मैं सेवा अनुरोध कैसे पोस्ट करूं और कोट्स कैसे पाऊं?', a: '5-चरण प्रक्रिया का उपयोग करें: श्रेणी चुनें, फोटो व प्राथमिकता जोड़ें, Fixed/Hourly/Daily बजट चुनें, मैप पर लोकेशन पिन करें और सबमिट करें।' },
-      { q: 'KarigarHai पर कारीगरों का सत्यापन कैसे होता है?', a: 'हर कारीगर आधार, पैन और बैंक खाते का सत्यापन पूरा करता है—जिसे एडमिन द्वारा मंजूरी दी जाती है।' },
+      { q: 'KarigarHai पर कारीगरों का सत्यापन कैसे होता है?', a: 'हर कारीगर आधार, पैन और बैंक खाते का सत्यापन पूरा करता है, जिसे एडमिन द्वारा मंजूरी दी जाती है।' },
       { q: '6-अंकीय Start OTP क्या है और यह क्यों जरूरी है?', a: 'ऑनलाइन चेकआउट के बाद एक 6-अंकीय Start OTP मिलता है। कारीगर के आने पर ही इसे साझा करें ताकि काम शुरू हो सके।' },
       { q: 'अगर काम के बीच में अतिरिक्त सामान की जरूरत पड़े तो क्या होगा?', a: 'कारीगर आइटम और कीमत के साथ Extra Material Request भेजता है, जिसे आप ऐप से मंजूर या अस्वीकार कर सकते हैं।' },
       { q: 'ऐप कौन-कौन सी भाषाओं में उपलब्ध है?', a: 'ग्राहक और कारीगर सेटिंग्स में कभी भी अंग्रेजी, हिन्दी और गुजराती के बीच भाषा बदल सकते हैं।' },
+    ],
+  },
+  ui: {
+    viewAll: 'सभी सेवाएं देखें',
+    services: 'सेवाएं',
+    categories: 'श्रेणियाँ',
+    loadError: 'अभी सेवाएं लोड नहीं हो सकीं।',
+    retry: 'फिर से कोशिश करें',
+    noMatch: 'कोई मिलती-जुलती सेवा नहीं मिली',
+    noMatchHint: 'वर्तनी जांचें या cleaning, repair जैसा कोई सामान्य शब्द आज़माएं।',
+    clear: 'खोज हटाएं',
+    sortBy: 'क्रम',
+    sortPopular: 'लोकप्रिय',
+    sortName: 'A से Z',
+    postJob: 'काम पोस्ट करें',
+    showServices: 'सेवाएं दिखाएं',
+    hideServices: 'सेवाएं छिपाएं',
+    postRequest: 'अनुरोध पोस्ट करें',
+    joinProvider: 'कारीगर के रूप में जुड़ें',
+    readGuides: 'सभी गाइड पढ़ें',
+    allFaqs: 'सभी प्रश्न देखें',
+    step: 'चरण',
+    sampleQuotes: 'नमूना कोट्स',
+    labor: 'लेबर',
+    inspection: 'विजिटिंग फीस',
+    warranty: '30 दिन की वारंटी',
+    accept: 'स्वीकारें',
+    shareOtp: 'कारीगर के आने पर साझा करें',
+    workStarted: 'काम शुरू हुआ',
+    scanQr: 'Google Play से ऐप पाने के लिए स्कैन करें',
+    forCustomers: 'ग्राहकों के लिए',
+    forKarigars: 'कारीगरों के लिए',
+    customerPoints: [
+      'फोटो और मैप पिन के साथ 5 चरणों में अनुरोध पोस्ट करें',
+      'लेबर, विजिटिंग फीस और वारंटी की साथ-साथ तुलना करें',
+      'चैट, मोलभाव और अतिरिक्त सामग्री की मंजूरी एक ही जगह',
+      'हर इनवॉइस और रिफंड अपने वॉलेट में रखें',
+    ],
+    karigarPoints: [
+      'दूरी और बजट के साथ नजदीकी काम देखें',
+      'बोली भेजें और स्वीकृत होने तक उसकी स्थिति देखें',
+      'अपना दायरा, साप्ताहिक स्लॉट और उपलब्धता तय करें',
+      'कमाई सीधे अपने सत्यापित बैंक खाते में निकालें',
+    ],
+    whyItems: [
+      ['पहली बोली से पहले सत्यापन', 'हर कारीगर के आधार, पैन और बैंक विवरण की जांच एडमिन करता है।'],
+      ['आसानी से तुलना योग्य कोट्स', 'हर बोली में लेबर, विजिटिंग फीस और वारंटी अलग-अलग दिखती है।'],
+      ['स्वीकारने से पहले मोलभाव', 'संशोधित कीमत मांगें या शर्तें तय होने तक सीधे चैट करें।'],
+      ['आपके OTP से काम शुरू', 'कारीगर के आने पर आपका दिया 6-अंकीय Start OTP ही काम शुरू करता है।'],
+      ['कोई अचानक खर्च नहीं', 'अतिरिक्त सामग्री जोड़ने से पहले ऐप में आपकी मंजूरी जरूरी है।'],
+      ['आपकी भाषा में सहायता', 'ऐप और सपोर्ट टिकट अंग्रेजी, हिन्दी या गुजराती में इस्तेमाल करें।'],
     ],
   },
   lifecycle: {
@@ -316,7 +420,7 @@ const hi: typeof en = {
     trust: {
       eyebrow: 'विश्वास और सुरक्षा',
       title: 'सत्यापित पहचान, Start OTP और फोटो-आधारित पूर्णता।',
-      desc: 'हर बुकिंग में अंतर्निहित सुरक्षा शामिल है—एडमिन द्वारा KYC समीक्षा से लेकर Start OTP और फोटो अप्रूवल तक।',
+      desc: 'हर बुकिंग में अंतर्निहित सुरक्षा शामिल है, एडमिन द्वारा KYC समीक्षा से लेकर Start OTP और फोटो अप्रूवल तक।',
     },
     faq: {
       eyebrow: 'सहायता और FAQ केंद्र',
@@ -338,13 +442,14 @@ const hi: typeof en = {
     contact: {
       eyebrow: 'सहायता और समर्थन',
       title: 'मिनटों में KarigarHai सहायता टीम से जुड़ें।',
-      desc: 'बुकिंग, Start OTP, KYC सत्यापन, वॉलेट रिफंड या पार्टनरशिप के लिए मदद पाएं—अंग्रेजी, हिन्दी और गुजराती में उपलब्ध।',
+      desc: 'बुकिंग, Start OTP, KYC सत्यापन, वॉलेट रिफंड या पार्टनरशिप के लिए मदद पाएं, अंग्रेजी, हिन्दी और गुजराती में उपलब्ध।',
     },
   },
 };
 
 const gu: typeof en = {
   nav: {
+    skipToContent: 'મુખ્ય સામગ્રી પર જાઓ',
     howItWorks: 'તે કેવી રીતે કામ કરે છે',
     services: 'સેવાઓ',
     about: 'અમારા વિશે',
@@ -358,7 +463,7 @@ const gu: typeof en = {
   },
   footer: {
     tagline:
-      'આધાર અને PAN ચકાસાયેલ કારીગરોને ગ્રાહકો સાથે જોડતું સ્થાનિક સેવા માર્કેટપ્લેસ—Start OTP, ફોટો મંજૂરી અને આઇટમાઇઝ્ડ ઇન્વોઇસ સાથે.',
+      'આધાર અને PAN ચકાસાયેલ કારીગરોને ગ્રાહકો સાથે જોડતું સ્થાનિક સેવા માર્કેટપ્લેસ, Start OTP, ફોટો મંજૂરી અને આઇટમાઇઝ્ડ ઇન્વોઇસ સાથે.',
     company: 'કંપની',
     users: 'વપરાશકર્તાઓ',
     legal: 'કાયદેસર',
@@ -384,7 +489,7 @@ const gu: typeof en = {
     hiwEyebrow: 'પ્રક્રિયા',
     hiwTitle: '3 સરળ પગલાંમાં તમારું કામ પૂર્ણ કરો',
     hiwDesc:
-      'દરેક બુકિંગ સ્પષ્ટ અને પારદર્શક પ્રક્રિયાને અનુસરે છે—ફોટો અને GPS પિનથી લઈને Start OTP અને ફોટો મંજૂરી સુધી.',
+      'દરેક બુકિંગ સ્પષ્ટ અને પારદર્શક પ્રક્રિયાને અનુસરે છે, ફોટો અને GPS પિનથી લઈને Start OTP અને ફોટો મંજૂરી સુધી.',
     steps: [
       {
         title: 'તમારી જરૂરિયાત પોસ્ટ કરો',
@@ -418,7 +523,7 @@ const gu: typeof en = {
     bannerEyebrow: 'KarigarHai મોબાઇલ એપ',
     bannerTitle: 'તમારા ફોનથી બધું નિયંત્રિત કરો',
     bannerDesc:
-      'ફોટો સાથે 5-પગલાંની વિનંતી પોસ્ટ કરો, બોલીઓ સરખાવો, Start OTP શેર કરો અને PDF ઇન્વોઇસ ડાઉનલોડ કરો—અંગ્રેજી, હિન્દી અથવા ગુજરાતીમાં.',
+      'ફોટો સાથે 5-પગલાંની વિનંતી પોસ્ટ કરો, બોલીઓ સરખાવો, Start OTP શેર કરો અને PDF ઇન્વોઇસ ડાઉનલોડ કરો, અંગ્રેજી, હિન્દી અથવા ગુજરાતીમાં.',
     downloadAndroid: 'Android માટે ડાઉનલોડ કરો',
     openWebApp: 'વેબ એપ ખોલો',
     guidesEyebrow: 'માર્ગદર્શિકા અને ટિપ્સ',
@@ -439,10 +544,61 @@ const gu: typeof en = {
     ],
     faqs: [
       { q: 'હું સેવા વિનંતી કેવી રીતે પોસ્ટ કરું અને ક્વોટ્સ કેવી રીતે મેળવું?', a: '5-પગલાંની પ્રક્રિયાનો ઉપયોગ કરો: શ્રેણી પસંદ કરો, ફોટો અને તાત્કાલિકતા ઉમેરો, Fixed/Hourly/Daily બજેટ પસંદ કરો, મેપ પર લોકેશન પિન કરો અને સબમિટ કરો.' },
-      { q: 'KarigarHai પર કારીગરોની ચકાસણી કેવી રીતે થાય છે?', a: 'દરેક કારીગર આધાર, PAN અને બેંક ખાતાની ચકાસણી પૂર્ણ કરે છે—જેને એડમિન દ્વારા મંજૂરી આપવામાં આવે છે.' },
+      { q: 'KarigarHai પર કારીગરોની ચકાસણી કેવી રીતે થાય છે?', a: 'દરેક કારીગર આધાર, PAN અને બેંક ખાતાની ચકાસણી પૂર્ણ કરે છે, જેને એડમિન દ્વારા મંજૂરી આપવામાં આવે છે.' },
       { q: '6-અંકનો Start OTP શું છે અને તે કેમ મહત્વપૂર્ણ છે?', a: 'ઓનલાઇન ચેકઆઉટ પૂર્ણ કર્યા પછી એક 6-અંકનો Start OTP મળે છે. કારીગર સ્થળ પર આવે ત્યારે જ તેને શેર કરો.' },
       { q: 'જો કામની વચ્ચે વધારાના સામાનની જરૂર પડે તો શું થાય?', a: 'કારીગર વિગતો અને કિંમત સાથે Extra Material Request મોકલે છે, જેને તમે એપમાંથી મંજૂર અથવા નકારી શકો છો.' },
       { q: 'એપ કઈ કઈ ભાષાઓમાં ઉપલબ્ધ છે?', a: 'ગ્રાહકો અને કારીગરો સેટિંગ્સમાં ગમે ત્યારે અંગ્રેજી, હિન્દી અને ગુજરાતી વચ્ચે ભાષા બદલી શકે છે.' },
+    ],
+  },
+  ui: {
+    viewAll: 'બધી સેવાઓ જુઓ',
+    services: 'સેવાઓ',
+    categories: 'શ્રેણીઓ',
+    loadError: 'હમણાં સેવાઓ લોડ થઈ શકી નથી.',
+    retry: 'ફરી પ્રયાસ કરો',
+    noMatch: 'મળતી આવતી કોઈ સેવા મળી નથી',
+    noMatchHint: 'જોડણી તપાસો અથવા cleaning, repair જેવો સામાન્ય શબ્દ અજમાવો.',
+    clear: 'શોધ સાફ કરો',
+    sortBy: 'ક્રમ',
+    sortPopular: 'લોકપ્રિય',
+    sortName: 'A થી Z',
+    postJob: 'કામ પોસ્ટ કરો',
+    showServices: 'સેવાઓ બતાવો',
+    hideServices: 'સેવાઓ છુપાવો',
+    postRequest: 'વિનંતી પોસ્ટ કરો',
+    joinProvider: 'કારીગર તરીકે જોડાઓ',
+    readGuides: 'બધી માર્ગદર્શિકા વાંચો',
+    allFaqs: 'બધા પ્રશ્નો જુઓ',
+    step: 'પગલું',
+    sampleQuotes: 'નમૂના ક્વોટ્સ',
+    labor: 'લેબર',
+    inspection: 'વિઝિટિંગ ફી',
+    warranty: '30 દિવસની વોરંટી',
+    accept: 'સ્વીકારો',
+    shareOtp: 'કારીગર આવે ત્યારે શેર કરો',
+    workStarted: 'કામ શરૂ થયું',
+    scanQr: 'Google Play પરથી એપ મેળવવા સ્કેન કરો',
+    forCustomers: 'ગ્રાહકો માટે',
+    forKarigars: 'કારીગરો માટે',
+    customerPoints: [
+      'ફોટો અને મેપ પિન સાથે 5 પગલાંમાં વિનંતી પોસ્ટ કરો',
+      'લેબર, વિઝિટિંગ ફી અને વોરંટી સાથે-સાથે સરખાવો',
+      'ચેટ, ભાવતાલ અને વધારાની સામગ્રીની મંજૂરી એક જ જગ્યાએ',
+      'દરેક ઇન્વોઇસ અને રિફંડ તમારા વોલેટમાં રાખો',
+    ],
+    karigarPoints: [
+      'અંતર અને બજેટ સાથે નજીકના કામ જુઓ',
+      'બોલી મોકલો અને સ્વીકારાય ત્યાં સુધી તેની સ્થિતિ જુઓ',
+      'તમારો વિસ્તાર, સાપ્તાહિક સ્લોટ અને ઉપલબ્ધતા નક્કી કરો',
+      'કમાણી સીધી તમારા ચકાસાયેલ બેંક ખાતામાં ઉપાડો',
+    ],
+    whyItems: [
+      ['પહેલી બોલી પહેલાં ચકાસણી', 'દરેક કારીગરના આધાર, PAN અને બેંક વિગતોની એડમિન તપાસ કરે છે.'],
+      ['સરળતાથી સરખાવી શકાય તેવા ક્વોટ્સ', 'દરેક બોલીમાં લેબર, વિઝિટિંગ ફી અને વોરંટી અલગ દેખાય છે.'],
+      ['સ્વીકારતા પહેલાં ભાવતાલ', 'સુધારેલી કિંમત માગો અથવા શરતો નક્કી થાય ત્યાં સુધી સીધી ચેટ કરો.'],
+      ['તમારા OTP થી કામ શરૂ', 'કારીગર આવે ત્યારે તમે આપેલો 6-અંકનો Start OTP જ કામ શરૂ કરે છે.'],
+      ['કોઈ અચાનક ખર્ચ નહીં', 'વધારાની સામગ્રી ઉમેરતા પહેલાં એપમાં તમારી મંજૂરી જરૂરી છે.'],
+      ['તમારી ભાષામાં સહાય', 'એપ અને સપોર્ટ ટિકિટ અંગ્રેજી, હિન્દી અથવા ગુજરાતીમાં વાપરો.'],
     ],
   },
   lifecycle: {
@@ -484,7 +640,7 @@ const gu: typeof en = {
     trust: {
       eyebrow: 'વિશ્વાસ અને સુરક્ષા',
       title: 'ચકાસાયેલ ઓળખ, Start OTP અને ફોટો-આધારિત પૂર્ણતા.',
-      desc: 'દરેક બુકિંગમાં અંતર્નિહિત સુરક્ષા સામેલ છે—એડમિન દ્વારા KYC સમીક્ષાથી લઈને Start OTP અને ફોટો મંજૂરી સુધી.',
+      desc: 'દરેક બુકિંગમાં અંતર્નિહિત સુરક્ષા સામેલ છે, એડમિન દ્વારા KYC સમીક્ષાથી લઈને Start OTP અને ફોટો મંજૂરી સુધી.',
     },
     faq: {
       eyebrow: 'સહાય અને FAQ કેન્દ્ર',
@@ -506,7 +662,7 @@ const gu: typeof en = {
     contact: {
       eyebrow: 'સહાય અને સમર્થન',
       title: 'મિનિટોમાં KarigarHai સહાય ટીમનો સંપર્ક કરો.',
-      desc: 'બુકિંગ, Start OTP, KYC ચકાસણી, વોલેટ રિફંડ અથવા પાર્ટનરશિપ માટે મદદ મેળવો—અંગ્રેજી, હિન્દી અને ગુજરાતીમાં ઉપલબ્ધ.',
+      desc: 'બુકિંગ, Start OTP, KYC ચકાસણી, વોલેટ રિફંડ અથવા પાર્ટનરશિપ માટે મદદ મેળવો, અંગ્રેજી, હિન્દી અને ગુજરાતીમાં ઉપલબ્ધ.',
     },
   },
 };

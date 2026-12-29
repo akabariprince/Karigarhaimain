@@ -1,7 +1,36 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import { Clock3, ShieldCheck, Star } from 'lucide-react';
 import type { MouseEvent } from 'react';
+import { Link } from 'react-router-dom';
 import { siteMedia } from '../../data/media';
+
+const heroCategories = [
+  {
+    name: 'Electrician',
+    image: siteMedia.electrician,
+    href: '/services?q=Electrician',
+  },
+  {
+    name: 'Plumbing',
+    image: siteMedia.plumber,
+    href: '/services?q=Plumbing',
+  },
+  {
+    name: 'AC Repair & Services',
+    image: siteMedia.ac,
+    href: '/services?q=AC%20Repair%20%26%20Services',
+  },
+  {
+    name: 'Carpenter',
+    image: siteMedia.carpenter,
+    href: '/services?q=Carpenter',
+  },
+  {
+    name: 'Home Cleaning',
+    image: siteMedia.cleaner,
+    href: '/services?q=Home%20Cleaning',
+  },
+];
 
 export function HeroStage() {
   const mouseX = useMotionValue(0);
@@ -37,18 +66,24 @@ export function HeroStage() {
         style={{ rotateX, rotateY }}
         className="grid grid-cols-2 gap-3.5 will-change-transform sm:gap-4"
       >
-        {/* Left column: Plumber portrait + floating trust badges */}
+        {/* Left column: Electrician, Plumbing + floating trust card */}
         <div className="space-y-3.5 sm:space-y-4">
-          <div className="relative overflow-hidden rounded-[1.75rem] border border-white/90 bg-white p-1.5 shadow-[0_20px_50px_rgba(7,19,22,0.1)]">
-            <img
-              src={siteMedia.plumber}
-              alt="Verified plumber on KarigarHai"
-              className="aspect-[4/4.8] w-full rounded-[1.4rem] object-cover object-top"
-            />
-            <span className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1 text-[11px] font-medium text-text shadow-sm backdrop-blur-md">
-              Plumbing · 3.7 km
-            </span>
-          </div>
+          {heroCategories.slice(0, 2).map((item) => (
+            <Link
+              key={item.name}
+              to={item.href}
+              className="group relative block overflow-hidden rounded-[1.75rem] border border-white/90 bg-white p-1.5 shadow-[0_20px_50px_rgba(7,19,22,0.1)]"
+            >
+              <img
+                src={item.image}
+                alt={item.name}
+                className="aspect-[4/3.8] w-full rounded-[1.4rem] object-cover object-top transition duration-500 group-hover:scale-105"
+              />
+              <span className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1 text-[11px] font-medium text-text shadow-sm backdrop-blur-md">
+                {item.name}
+              </span>
+            </Link>
+          ))}
 
           <div
             data-hero-float
@@ -69,29 +104,24 @@ export function HeroStage() {
           </div>
         </div>
 
-        {/* Right column: Electrician + Cleaner portraits */}
+        {/* Right column: AC Repair & Services, Carpenter, Home Cleaning */}
         <div className="space-y-3.5 pt-5 sm:space-y-4 sm:pt-7">
-          <div className="relative overflow-hidden rounded-[1.75rem] border border-white/90 bg-white p-1.5 shadow-[0_20px_50px_rgba(7,19,22,0.1)]">
-            <img
-              src={siteMedia.electrician}
-              alt="Verified electrician on KarigarHai"
-              className="aspect-[4/4.3] w-full rounded-[1.4rem] object-cover object-top"
-            />
-            <span className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1 text-[11px] font-medium text-text shadow-sm backdrop-blur-md">
-              Electrician · KYC OK
-            </span>
-          </div>
-
-          <div className="relative overflow-hidden rounded-[1.75rem] border border-white/90 bg-white p-1.5 shadow-[0_20px_50px_rgba(7,19,22,0.1)]">
-            <img
-              src={siteMedia.cleaner}
-              alt="Verified home care professional on KarigarHai"
-              className="aspect-[4/4.3] w-full rounded-[1.4rem] object-cover object-top"
-            />
-            <span className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1 text-[11px] font-medium text-text shadow-sm backdrop-blur-md">
-              Home Care · Photo Proof
-            </span>
-          </div>
+          {heroCategories.slice(2, 5).map((item) => (
+            <Link
+              key={item.name}
+              to={item.href}
+              className="group relative block overflow-hidden rounded-[1.75rem] border border-white/90 bg-white p-1.5 shadow-[0_20px_50px_rgba(7,19,22,0.1)]"
+            >
+              <img
+                src={item.image}
+                alt={item.name}
+                className="aspect-[4/3.4] w-full rounded-[1.4rem] object-cover object-top transition duration-500 group-hover:scale-105"
+              />
+              <span className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1 text-[11px] font-medium text-text shadow-sm backdrop-blur-md">
+                {item.name}
+              </span>
+            </Link>
+          ))}
         </div>
       </motion.div>
     </div>

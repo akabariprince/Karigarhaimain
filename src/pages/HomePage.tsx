@@ -1,225 +1,178 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { motion, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
+import { useState, type CSSProperties, type MouseEvent } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
-  Building2,
+  BadgeCheck,
   Check,
-  CircleDot,
   FileText,
-  Globe,
   KeyRound,
-  MapPin,
-  MessageSquare,
-  Search,
+  Languages,
+  MessagesSquare,
+  PackageCheck,
   ShieldCheck,
-  Sparkles,
   Star,
 } from 'lucide-react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { HeroStage } from '../components/home/HeroStage';
-import { LifecycleShowcase } from '../components/home/LifecycleShowcase';
-import { ProviderRadiusDemo } from '../components/home/ProviderRadiusDemo';
+import { AppShowcase } from '../components/home/AppShowcase';
 import { FaqAccordion } from '../components/home/FaqAccordion';
-import { PhoneShowcaseBanner } from '../components/home/PhoneShowcaseBanner';
+import { HeroStage } from '../components/home/HeroStage';
+import { HowItWorksSteps } from '../components/home/HowItWorksSteps';
+import { LifecycleShowcase } from '../components/home/LifecycleShowcase';
+import { PopularCategories } from '../components/home/PopularCategories';
+import { ProviderRadiusDemo } from '../components/home/ProviderRadiusDemo';
+import { ServiceSearch } from '../components/home/ServiceSearch';
+import { SectionHeading } from '../components/section/SectionHeading';
+import { Marquee } from '../components/shared/Marquee';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
-import { Marquee } from '../components/shared/Marquee';
-import { SectionHeading } from '../components/section/SectionHeading';
-import {
-  blogHighlights,
-  categoryItems,
-  faqPreviewItems,
-  featureItems,
-  postRequestSteps,
-  statItems,
-} from '../data/home';
-import { siteMedia } from '../data/media';
+import { Photo } from '../components/ui/Photo';
 import { useLanguage } from '../context/LanguageContext';
+import { statItems } from '../data/home';
+import { siteMedia } from '../data/media';
+import { blogArticles } from '../data/pages';
+import { useCategories } from '../hooks/useCategories';
 import { useScrollReveal } from '../hooks/useScrollReveal';
-import { fetchCategories, type ApiCategory } from '../lib/categoriesApi';
+import { cn } from '../lib/cn';
 
-gsap.registerPlugin(ScrollTrigger);
+const container = 'mx-auto max-w-7xl px-4 sm:px-5 lg:px-8';
+const whyIcons = [ShieldCheck, FileText, MessagesSquare, KeyRound, PackageCheck, Languages];
+const guidePhotos = [siteMedia.painter, siteMedia.electrician, siteMedia.gardener];
+
+const revealDelay = (index: number) => ({ '--reveal-delay': `${index * 70}ms` }) as CSSProperties;
+
+/** First letter with its vowel signs, and the whole cluster for Hindi and Gujarati conjuncts. */
+const initial = (name: string) => name.match(/^\P{M}(?:[\u094D\u0ACD]\P{M}|\p{M})*/u)?.[0] ?? '';
+
+const heroBubbles = [
+  { left: '8%', top: '22%', size: 8, duration: 5.5, delay: 0 },
+  { left: '16%', top: '68%', size: 12, duration: 7, delay: 0.8 },
+  { left: '28%', top: '35%', size: 6, duration: 6, delay: 1.4 },
+  { left: '38%', top: '78%', size: 10, duration: 6.5, delay: 0.4 },
+  { left: '48%', top: '18%', size: 7, duration: 5.8, delay: 1.1 },
+  { left: '58%', top: '62%', size: 11, duration: 7.2, delay: 0.6 },
+  { left: '72%', top: '24%', size: 9, duration: 6.2, delay: 1.8 },
+  { left: '82%', top: '74%', size: 13, duration: 7.5, delay: 0.2 },
+  { left: '90%', top: '42%', size: 7, duration: 5.4, delay: 1.5 },
+  { left: '22%', top: '14%', size: 6, duration: 6.8, delay: 2.0 },
+];
 
 export default function HomePage() {
-  const heroRef = useRef<HTMLElement>(null);
-  const navigate = useNavigate();
-  const [heroQuery, setHeroQuery] = useState('');
-  const [city, setCity] = useState('Ahmedabad');
-  const [apiCategories, setApiCategories] = useState<ApiCategory[] | null>(null);
   const { t } = useLanguage();
+  const { categories, failed, retry } = useCategories();
+  const [heroHovered, setHeroHovered] = useState(false);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const smoothX = useSpring(mouseX, { stiffness: 180, damping: 28 });
+  const smoothY = useSpring(mouseY, { stiffness: 180, damping: 28 });
+  const spotlightBg = useMotionTemplate`radial-gradient(560px circle at ${smoothX}px ${smoothY}px, rgba(23, 87, 98, 0.16), transparent 70%)`;
+
+  const handleHeroMouseMove = (event: MouseEvent<HTMLElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    mouseX.set(event.clientX - rect.left);
+    mouseY.set(event.clientY - rect.top);
+    if (!heroHovered) setHeroHovered(true);
+  };
 
   useScrollReveal('[data-home-root]');
 
-  useEffect(() => {
-    const controller = new AbortController();
-    fetchCategories({ limit: 8, sortBy: 'name', sortOrder: 'asc' }, controller.signal)
-      .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
-          setApiCategories(data);
-        }
-      })
-      .catch(() => {
-        // Fallback to local categoryItems when API is unavailable
-      });
-    return () => controller.abort();
-  }, []);
-
-  const displayedCategories = useMemo(() => {
-    if (!apiCategories) return categoryItems;
-    return apiCategories.map((cat, idx) => {
-      const fallback = categoryItems[idx % categoryItems.length];
-      const subs = (cat.subcategories ?? cat.specializations ?? []).map((s) => s.name);
-      return {
-        label: cat.name,
-        subcategories: subs.length > 0 ? subs.join(', ') : cat.description || fallback.subcategories,
-        tag: subs.length > 0 ? `${subs.length} services` : fallback.tag,
-        image: cat.imageUrl || cat.image || fallback.image,
-        icon: fallback.icon,
-      };
-    });
-  }, [apiCategories]);
-
-  useEffect(() => {
-    if (!heroRef.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const compact = window.matchMedia('(max-width: 767px)').matches;
-
-    const ctx = gsap.context(() => {
-      const tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
-      tl.from('[data-hero-kicker]', { opacity: 0, y: 12, duration: 0.4 })
-        .from('[data-hero-title] span', { opacity: 0, y: 16, stagger: 0.03, duration: 0.4 }, '-=0.2')
-        .from('[data-hero-copy]', { opacity: 0, y: 10, duration: 0.35 }, '-=0.2')
-        .from('[data-hero-search]', { opacity: 0, y: 10, duration: 0.35 }, '-=0.15')
-        .from('[data-hero-stage]', { opacity: 0, y: 16, duration: 0.5 }, '-=0.25');
-
-      if (!compact) {
-        gsap.fromTo(
-          '[data-hero-float]',
-          { y: 0 },
-          {
-            y: -5,
-            repeat: -1,
-            yoyo: true,
-            duration: 4.5,
-            ease: 'sine.inOut',
-          },
-        );
-      }
-    }, heroRef);
-
-    return () => ctx.revert();
-  }, []);
-
-  const handleHeroSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    const q = heroQuery.trim();
-    navigate(q ? `/services?q=${encodeURIComponent(q)}` : '/services');
-  };
-
   return (
     <div data-home-root>
-      {/* Hero Section */}
-      <section ref={heroRef} className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(255,255,255,0.88),rgba(235,246,247,0.55)),radial-gradient(circle_at_14%_18%,rgba(47,140,151,0.14),transparent_28%),radial-gradient(circle_at_82%_20%,rgba(216,128,77,0.09),transparent_20%)]" />
-        <div className="mx-auto grid max-w-7xl items-center gap-6 px-4 pb-10 pt-20 sm:gap-8 sm:px-5 sm:pb-12 sm:pt-24 lg:grid-cols-[1.02fr_0.98fr] lg:gap-12 lg:px-8 lg:pb-16 lg:pt-28">
-          <div className="relative z-10 flex max-w-[40rem] flex-col">
-            <div
-              data-hero-kicker
-              className="inline-flex w-fit items-center gap-2 rounded-full border border-line/70 bg-white/90 px-3.5 py-1.5 backdrop-blur-xl"
-            >
-              <CircleDot className="h-3.5 w-3.5 text-brand-500" />
-              <span className="font-display text-[0.65rem] uppercase tracking-[0.28em] text-brand-600">
-                {t.home.heroBadge}
-              </span>
-            </div>
+      {/* Hero */}
+      <section
+        onMouseMove={handleHeroMouseMove}
+        onMouseLeave={() => setHeroHovered(false)}
+        className="relative overflow-hidden"
+      >
+        <motion.div
+          aria-hidden="true"
+          style={{ background: spotlightBg }}
+          animate={{ opacity: heroHovered ? 1 : 0 }}
+          transition={{ duration: 0.35 }}
+          className="pointer-events-none absolute inset-0 -z-10"
+        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+          {heroBubbles.map((b, i) => (
+            <motion.span
+              key={i}
+              style={{ left: b.left, top: b.top, width: b.size, height: b.size }}
+              animate={{
+                y: [0, -26, 0],
+                opacity: [0.18, 0.52, 0.18],
+                scale: [1, 1.18, 1],
+              }}
+              transition={{
+                duration: b.duration,
+                delay: b.delay,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="absolute rounded-full bg-brand-500/25 ring-1 ring-brand-400/30"
+            />
+          ))}
+        </div>
+        <div
+          className={cn(
+            container,
+            'grid items-center gap-10 pb-12 pt-28 sm:pb-16 sm:pt-32 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:pb-20',
+          )}
+        >
+        <div className="min-w-0 animate-rise">
+          <p className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-panel py-1.5 pl-2.5 pr-3.5 text-sm font-semibold text-brand-600">
+            <BadgeCheck className="h-4 w-4 shrink-0 text-brand-500" />
+            {t.home.heroBadge}
+          </p>
 
-            <h1
-              data-hero-title
-              className="mt-5 font-display text-[clamp(2.15rem,8vw,4.35rem)] font-medium leading-[0.98] tracking-[-0.055em] text-text text-balance"
-            >
-              <span className="block">{t.home.heroTitle1}</span>
-              <span className="block text-brand-500">{t.home.heroTitle2}</span>
-              <span className="block">{t.home.heroTitle3}</span>
-            </h1>
+          <h1 className="mt-5 font-display text-[clamp(1.85rem,9.2vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-text lg:text-[clamp(2.75rem,4.4vw,3.9rem)]">
+            <span className="block">{t.home.heroTitle1}</span>
+            <span className="block text-brand-500">{t.home.heroTitle2}</span>
+            <span className="block">{t.home.heroTitle3}</span>
+          </h1>
 
-            <p
-              data-hero-copy
-              className="mt-4 max-w-[33rem] text-sm leading-7 text-muted sm:text-base"
-            >
-              {t.home.heroCopy}
-            </p>
+          <p className="mt-5 max-w-[34rem] text-base leading-7 text-muted sm:text-lg sm:leading-8">
+            {t.home.heroCopy}
+          </p>
 
-            {/* Interactive Search Bar matching reference */}
-            <form
-              data-hero-search
-              onSubmit={handleHeroSearch}
-              className="mt-6 flex flex-col gap-2 rounded-2xl border border-line bg-white p-2 shadow-soft sm:flex-row sm:items-center"
-            >
-              <div className="flex flex-1 items-center gap-2.5 px-2.5">
-                <Search className="h-4 w-4 shrink-0 text-brand-500" />
-                <input
-                  type="text"
-                  value={heroQuery}
-                  onChange={(e) => setHeroQuery(e.target.value)}
-                  placeholder={t.home.searchPlaceholder}
-                  className="w-full bg-transparent py-1.5 text-sm text-text placeholder:text-muted focus:outline-none"
-                />
-              </div>
-              <div className="flex items-center justify-between gap-2 border-t border-line pt-2 sm:border-l sm:border-t-0 sm:pl-2 sm:pt-0">
-                <label className="flex items-center gap-1.5 px-2 text-xs font-medium text-text">
-                  <MapPin className="h-3.5 w-3.5 text-brand-500" />
-                  <select
-                    aria-label="Select city"
-                    value={city}
-                    onChange={(e) => setCity(e.target.value)}
-                    className="bg-transparent text-xs font-medium text-text focus:outline-none"
+          <ServiceSearch categories={categories} />
+
+          <div className="mt-5 flex min-h-[2.25rem] flex-wrap items-center gap-2 text-sm">
+            {categories?.length ? (
+              <>
+                <span className="mr-1 font-semibold text-text">{t.home.popular}</span>
+                {categories.slice(0, 4).map((category) => (
+                  <Link
+                    key={category.id}
+                    to={`/services?q=${encodeURIComponent(category.name)}`}
+                    className="inline-flex h-9 animate-rise items-center rounded-full border border-line bg-panel px-3.5 font-medium text-muted transition hover:border-brand-300 hover:bg-brand-50 hover:text-brand-600"
                   >
-                    {['Ahmedabad', 'Surat', 'Mumbai', 'Vadodara', 'Rajkot'].map((c) => (
-                      <option key={c} value={c}>
-                        {c}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <Button type="submit" size="sm" className="shrink-0">
-                  {t.home.searchBtn}
-                </Button>
-              </div>
-            </form>
-
-            {/* Popular Tags + CTAs */}
-            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted">
-              <span className="font-medium text-text">{t.home.popular}</span>
-              {['Plumber', 'Electrician', 'AC Repair', 'Painter', 'Carpenter'].map((tag) => (
-                <Link
-                  key={tag}
-                  to={`/services?q=${encodeURIComponent(tag)}`}
-                  className="rounded-full border border-line bg-white/85 px-3 py-1 transition hover:border-brand-300 hover:text-brand-600"
-                >
-                  {tag}
-                </Link>
-              ))}
-            </div>
-
-            <div className="mt-5 flex flex-wrap items-center gap-3 text-xs text-muted sm:gap-5">
-              {t.home.trustPills.map((item) => (
-                <span key={item} className="inline-flex items-center gap-1.5">
-                  <Check className="h-3.5 w-3.5 text-brand-500" />
-                  {item}
-                </span>
-              ))}
-            </div>
+                    {category.name}
+                  </Link>
+                ))}
+              </>
+            ) : null}
           </div>
 
-          <HeroStage />
+          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+            {t.home.trustPills.map((item) => (
+              <li key={item} className="inline-flex items-center gap-1.5">
+                <Check className="h-4 w-4 text-brand-500" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <HeroStage />
         </div>
       </section>
 
       <Marquee items={statItems} />
 
-      {/* Category Cards with Real Photo Thumbnails */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-5 sm:py-16 lg:px-8 lg:py-20">
-        <div data-reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+      {/* Service categories */}
+      <section className={cn(container, 'py-16 sm:py-20 lg:py-28')}>
+        <div
+          data-reveal
+          className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+        >
           <SectionHeading
             eyebrow={t.home.catEyebrow}
             title={t.home.catTitle}
@@ -227,185 +180,217 @@ export default function HomePage() {
           />
           <Button asChild variant="ghost" className="w-fit shrink-0">
             <Link to="/services">
-              {t.home.allServices} <ArrowRight className="h-4 w-4" />
+              {t.ui.viewAll} <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
         </div>
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {displayedCategories.map((item) => {
-            const Icon = item.icon;
-            return (
-              <Link
-                key={item.label}
-                to={`/services?q=${encodeURIComponent(item.label)}`}
-                className="block"
-              >
-                <Card
-                  data-reveal
-                  className="group flex h-full items-center justify-between gap-3 p-4 transition hover:-translate-y-1 hover:border-brand-200"
-                >
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-2">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-brand-50 text-brand-500">
-                        <Icon className="h-4 w-4" />
-                      </span>
-                      <span className="rounded-full bg-bg px-2 py-0.5 text-[10px] font-medium text-muted">
-                        {item.tag}
-                      </span>
-                    </div>
-                    <h3 className="mt-3 font-display text-lg font-medium tracking-[-0.03em] text-text group-hover:text-brand-600">
-                      {item.label}
-                    </h3>
-                    <p className="mt-1 line-clamp-2 text-xs leading-5 text-muted">
-                      {item.subcategories}
-                    </p>
-                  </div>
-                  <img
-                    src={item.image}
-                    alt={item.label}
-                    className="h-20 w-20 shrink-0 rounded-2xl object-cover object-top transition group-hover:scale-105"
-                  />
-                </Card>
+        <PopularCategories categories={categories} failed={failed} onRetry={retry} />
+      </section>
+
+      {/* How it works */}
+      <section className="border-y border-line bg-panel">
+        <div className={cn(container, 'py-16 sm:py-20 lg:py-28')}>
+          <div data-reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+            <SectionHeading
+              eyebrow={t.home.hiwEyebrow}
+              title={t.home.hiwTitle}
+              description={t.home.hiwDesc}
+            />
+            <Button asChild variant="ghost" className="w-fit shrink-0">
+              <Link to="/how-it-works">
+                {t.home.seeWalkthrough} <ArrowRight className="h-4 w-4" />
               </Link>
+            </Button>
+          </div>
+          <HowItWorksSteps />
+        </div>
+      </section>
+
+      {/* Mobile app */}
+      <section className={cn(container, 'pt-16 sm:pt-20 lg:pt-28')}>
+        <AppShowcase />
+      </section>
+
+      {/* Why KarigarHai */}
+      <section
+        className={cn(
+          container,
+          'grid gap-10 py-16 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:py-28',
+        )}
+      >
+        <div data-reveal className="lg:sticky lg:top-32 lg:self-start">
+          <SectionHeading eyebrow={t.home.whyEyebrow} title={t.home.whyTitle} />
+          <Button asChild variant="ghost" className="mt-7">
+            <Link to="/about">
+              {t.home.exploreStory} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+        <ul className="grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:gap-y-12">
+          {t.ui.whyItems.map(([title, copy], index) => {
+            const Icon = whyIcons[index];
+            return (
+              <li key={title} data-reveal style={revealDelay(index % 2)} className="group">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-brand-100 text-brand-600 transition-colors duration-300 group-hover:bg-brand-500 group-hover:text-white">
+                  <Icon className="h-[1.375rem] w-[1.375rem]" />
+                </span>
+                <h3 className="mt-4 font-display text-lg font-semibold tracking-[-0.02em] text-text">
+                  {title}
+                </h3>
+                <p className="mt-1.5 text-base leading-7 text-muted">{copy}</p>
+              </li>
             );
           })}
-        </div>
+        </ul>
       </section>
 
-      {/* 3 Simple Steps + 5-Step Request Flow */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-5 sm:py-14 lg:px-8 lg:py-16">
-        <div data-reveal>
-          <SectionHeading
-            eyebrow={t.home.hiwEyebrow}
-            title={t.home.hiwTitle}
-            description={t.home.hiwDesc}
-          />
-        </div>
-        <div className="mt-10 grid gap-5 lg:grid-cols-3">
-          {[
-            ['01', t.home.steps[0].title, t.home.steps[0].copy, siteMedia.painter],
-            ['02', t.home.steps[1].title, t.home.steps[1].copy, siteMedia.plumber],
-            ['03', t.home.steps[2].title, t.home.steps[2].copy, siteMedia.cleaner],
-          ].map(([step, title, copy, img]) => (
-            <Card key={title} data-reveal className="group overflow-hidden p-5 transition hover:-translate-y-1">
-              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-bg">
-                <img
-                  src={img}
-                  alt={title}
-                  className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-105"
-                />
-                <span className="absolute left-3 top-3 rounded-full bg-white/92 px-3 py-1 font-display text-xs font-semibold tracking-[0.2em] text-brand-600 shadow-sm">
-                  STEP {step}
-                </span>
-              </div>
-              <h3 className="mt-5 font-display text-xl font-medium tracking-[-0.04em] text-text sm:text-2xl">
-                {title}
-              </h3>
-              <p className="mt-2.5 text-sm leading-7 text-muted">{copy}</p>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {/* Interactive End-to-End Lifecycle & Role Switcher */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-5 lg:px-8">
+      {/* Job lifecycle and role switcher */}
+      <section className={cn(container, 'pb-16 sm:pb-20 lg:pb-28')}>
         <LifecycleShowcase />
       </section>
 
-      {/* Interactive Provider Experience & Start OTP Payments */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-5 sm:py-14 lg:px-8 lg:py-16">
-        <div className="grid gap-8 lg:grid-cols-2">
-          <Card data-reveal className="overflow-hidden p-6 sm:p-7">
-            <p className="font-display text-xs uppercase tracking-[0.32em] text-brand-500">
-              {t.home.providerEyebrow}
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-medium tracking-[-0.055em] text-text md:text-4xl">
-              {t.home.providerTitle}
-            </h2>
-            <p className="mt-3 text-sm leading-7 text-muted">{t.home.providerDesc}</p>
+      {/* Provider tools and payment protection */}
+      <section className={cn(container, 'pb-16 sm:pb-20 lg:pb-28')}>
+        <div className="grid gap-6 sm:gap-8 lg:grid-cols-[1.15fr_0.85fr]">
+          <Card data-reveal className="p-5 py-7 sm:p-8 lg:p-11">
+            <SectionHeading
+              eyebrow={t.home.providerEyebrow}
+              title={t.home.providerTitle}
+              description={t.home.providerDesc}
+            />
             <ProviderRadiusDemo />
           </Card>
 
-          <Card data-reveal className="overflow-hidden p-6 sm:p-7">
-            <p className="font-display text-xs uppercase tracking-[0.32em] text-brand-500">
-              {t.home.payEyebrow}
-            </p>
-            <h2 className="mt-3 font-display text-3xl font-medium tracking-[-0.055em] text-text md:text-4xl">
+          <div
+            data-reveal
+            style={revealDelay(1)}
+            className="rounded-3xl bg-brand-600 p-5 py-7 text-white sm:p-8 lg:p-11"
+          >
+            <p className="font-display text-sm font-semibold text-brand-200">{t.home.payEyebrow}</p>
+            <h2 className="mt-2.5 text-balance font-display text-[clamp(1.75rem,3.4vw,2.4rem)] font-semibold leading-[1.1] tracking-[-0.035em]">
               {t.home.payTitle}
             </h2>
-            <p className="mt-3 text-sm leading-7 text-muted">{t.home.payDesc}</p>
-            <div className="mt-7 grid gap-4 sm:grid-cols-2">
+            <p className="mt-4 text-base leading-7 text-white/80">{t.home.payDesc}</p>
+            <ol className="mt-8">
               {t.home.paymentSteps.map(([num, heading, body]) => (
-                <div
+                <li
                   key={num}
-                  className="rounded-2xl border border-line bg-bg p-4 transition hover:border-brand-200 hover:bg-white"
+                  className="relative flex gap-4 pb-7 before:absolute before:bottom-0 before:left-[1.2rem] before:top-10 before:w-px before:bg-white/25 last:pb-0 last:before:hidden"
                 >
-                  <p className="text-xs uppercase tracking-[0.28em] text-brand-500">{num}</p>
-                  <p className="mt-2 font-display text-base font-medium text-text">{heading}</p>
-                  <p className="mt-1.5 text-xs leading-6 text-muted">{body}</p>
-                </div>
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-white/30 font-display text-sm font-semibold">
+                    {num}
+                  </span>
+                  <div className="pt-1.5">
+                    <h3 className="font-display text-lg font-semibold leading-snug">{heading}</h3>
+                    <p className="mt-1 text-[0.9375rem] leading-6 text-white/80">{body}</p>
+                  </div>
+                </li>
               ))}
-            </div>
-          </Card>
+            </ol>
+          </div>
         </div>
       </section>
 
-      {/* Social Proof with Real Avatars */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-5 sm:py-14 lg:px-8 lg:py-16">
-        <Card data-reveal className="p-6 sm:p-7">
-          <p className="font-display text-xs uppercase tracking-[0.32em] text-brand-500">
-            {t.home.testiEyebrow}
-          </p>
-          <h2 className="mt-3 max-w-[18ch] font-display text-3xl font-medium tracking-[-0.055em] text-text md:text-4xl">
-            {t.home.testiTitle}
-          </h2>
-          <div className="mt-7 grid gap-4 md:grid-cols-3">
-            {t.home.testimonials.map(([quote, name, role], idx) => {
-              const avatars = [siteMedia.cleaner, siteMedia.electrician, siteMedia.plumber];
-              const avatar = avatars[idx % avatars.length];
-              return (
-              <div
+      {/* Testimonials */}
+      <section className="border-y border-line bg-panel">
+        <div className={cn(container, 'py-16 sm:py-20 lg:py-28')}>
+          <div data-reveal>
+            <SectionHeading eyebrow={t.home.testiEyebrow} title={t.home.testiTitle} />
+          </div>
+          {/* Swipeable on phones, three columns from md up */}
+          <div className="no-scrollbar -mx-4 mt-9 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 sm:-mx-5 sm:scroll-px-5 sm:px-5 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 lg:mt-12 lg:gap-7">
+            {t.home.testimonials.map(([quote, name, role], index) => (
+              <figure
                 key={name}
-                className="flex flex-col justify-between rounded-2xl border border-line bg-bg p-4"
+                data-reveal
+                style={revealDelay(index)}
+                className="flex w-[84%] shrink-0 snap-start flex-col justify-between gap-8 rounded-3xl bg-brand-50 p-6 transition-colors duration-300 hover:bg-brand-100 sm:w-[60%] md:w-auto lg:p-8"
               >
                 <div>
-                  <div className="flex gap-1 text-amber-400">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-amber-400" />
+                  <div role="img" aria-label="5 out of 5 stars" className="flex gap-1 text-amber-400">
+                    {Array.from({ length: 5 }, (_, i) => (
+                      <Star key={i} className="h-4 w-4 fill-amber-400" />
                     ))}
                   </div>
-                  <p className="mt-3 text-sm leading-6 text-text">“{quote}”</p>
+                  <blockquote className="mt-4 text-pretty font-display text-lg font-medium leading-8 tracking-[-0.01em] text-text lg:text-xl lg:leading-8">
+                    “{quote}”
+                  </blockquote>
                 </div>
-                <div className="mt-4 flex items-center gap-2.5 border-t border-line pt-3">
-                  <img
-                    src={avatar}
-                    alt={name}
-                    className="h-8 w-8 rounded-full object-cover object-top"
-                  />
-                  <div className="min-w-0">
-                    <p className="truncate text-xs font-semibold text-text">{name}</p>
-                    <p className="truncate text-[11px] text-muted">{role}</p>
-                  </div>
-                </div>
-              </div>
-              );
-            })}
+                <figcaption className="flex items-center gap-3">
+                  <span
+                    aria-hidden="true"
+                    className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-brand-500 font-display text-lg font-semibold text-white"
+                  >
+                    {initial(name)}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-sm font-semibold text-text">{name}</span>
+                    <span className="block text-sm text-muted">{role}</span>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
           </div>
-        </Card>
+        </div>
       </section>
 
-      {/* Dark Teal Phone Showcase Banner */}
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-5 lg:px-8">
-        <PhoneShowcaseBanner />
+      {/* Guides */}
+      <section className={cn(container, 'pt-16 sm:pt-20 lg:pt-28')}>
+        <div data-reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <SectionHeading
+            eyebrow={t.home.guidesEyebrow}
+            title={t.home.guidesTitle}
+            description={t.home.guidesDesc}
+          />
+          <Button asChild variant="ghost" className="w-fit shrink-0">
+            <Link to="/blog">
+              {t.ui.readGuides} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+        <ul className="mt-9 grid gap-x-7 gap-y-9 md:grid-cols-3 lg:mt-12">
+          {blogArticles.slice(0, 3).map((post, index) => (
+            <li key={post.slug} data-reveal style={revealDelay(index)}>
+              <Link to={`/blog?post=${post.slug}`} className="group block">
+                <div className="aspect-[16/10] overflow-hidden rounded-3xl bg-brand-100">
+                  <Photo
+                    src={guidePhotos[index]}
+                    alt=""
+                    sizes="(min-width: 768px) 400px, 100vw"
+                    className="h-full w-full object-cover object-[50%_20%] transition-transform duration-700 ease-smooth group-hover:scale-105"
+                  />
+                </div>
+                <p className="mt-4 text-sm text-muted">
+                  <span className="font-semibold text-brand-500">{post.category}</span> · {post.readTime}
+                </p>
+                <h3 className="mt-1.5 text-balance font-display text-lg font-semibold leading-snug tracking-[-0.02em] text-text transition-colors group-hover:text-brand-600 sm:text-xl">
+                  {post.title}
+                </h3>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
-      {/* Interactive FAQ */}
-      <section className="mx-auto max-w-4xl px-4 py-10 pb-16 sm:px-5 sm:py-14 sm:pb-20 lg:px-8 lg:py-16 lg:pb-24">
-        <Card data-reveal className="p-6 sm:p-8">
+      {/* FAQ */}
+      <section
+        className={cn(
+          container,
+          'grid gap-2 py-16 sm:py-20 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16 lg:py-28',
+        )}
+      >
+        <div data-reveal className="lg:sticky lg:top-32 lg:self-start">
           <SectionHeading eyebrow={t.home.faqEyebrow} title={t.home.faqTitle} />
+          <Button asChild variant="ghost" className="mt-6">
+            <Link to="/faq">
+              {t.ui.allFaqs} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </Button>
+        </div>
+        <div data-reveal>
           <FaqAccordion items={t.home.faqs} />
-        </Card>
+        </div>
       </section>
     </div>
   );

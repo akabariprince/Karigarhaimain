@@ -2,6 +2,9 @@ import { useEffect } from 'react';
 
 export function useLenis() {
   useEffect(() => {
+    // Touch devices already scroll smoothly, and reduced-motion users should get native scrolling.
+    if (!window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return;
+
     let destroyed = false;
     let lenis: { raf: (time: number) => void; destroy: () => void } | null = null;
     let frame = 0;

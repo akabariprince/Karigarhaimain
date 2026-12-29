@@ -1,86 +1,4 @@
-export type GuideServiceCategory = {
-  name: string;
-  subcategories: string[];
-  pricingModes: string;
-  urgencyNote: string;
-};
-
-export const guideServiceCategories: GuideServiceCategory[] = [
-  {
-    name: 'Electrician',
-    subcategories: ['AC Repair & Servicing', 'Fan Repair & Installation', 'Short Circuit Repair', 'Switchboard & Wiring'],
-    pricingModes: 'Fixed · Hourly',
-    urgencyNote: 'Supports Emergency & Today slots',
-  },
-  {
-    name: 'Plumbing',
-    subcategories: ['Pipe Leakage Fix', 'Tap & Mixer Setup', 'Bathroom Fitting', 'Water Tank & Motor'],
-    pricingModes: 'Fixed · Hourly',
-    urgencyNote: 'Same-day & Emergency ready',
-  },
-  {
-    name: 'Appliance Repair',
-    subcategories: ['Washing Machine', 'Refrigerator & Freezer', 'Microwave & Chimney', 'RO Water Purifier'],
-    pricingModes: 'Fixed · Inspection + Repair',
-    urgencyNote: 'Warranty & parts approval',
-  },
-  {
-    name: 'Painter',
-    subcategories: ['Interior Wall Painting', 'Exterior Weathercoat', 'Waterproofing', 'Texture & Touch-ups'],
-    pricingModes: 'Fixed · Daily',
-    urgencyNote: 'Flexible & Scheduled',
-  },
-  {
-    name: 'Carpenter',
-    subcategories: ['Furniture Repair', 'Door & Lock Fitting', 'Modular Kitchen Fix', 'Custom Woodwork'],
-    pricingModes: 'Fixed · Hourly · Daily',
-    urgencyNote: 'Photo-based quotes',
-  },
-  {
-    name: 'Home Cleaning',
-    subcategories: ['Deep Home Cleaning', 'Kitchen & Bath Sanitization', 'Sofa & Carpet Care', 'Move-in Cleanup'],
-    pricingModes: 'Fixed',
-    urgencyNote: 'Verified team slots',
-  },
-  {
-    name: 'AC & Cooling',
-    subcategories: ['Split & Window AC Service', 'Gas Refill & Leak Check', 'PCB & Compressor Repair', 'Uninstallation'],
-    pricingModes: 'Fixed · Inspection',
-    urgencyNote: 'Peak-season priority',
-  },
-  {
-    name: 'Mason & Civil',
-    subcategories: ['Tile & Flooring Repair', 'Plaster & Crack Fill', 'False Ceiling Patch', 'Waterproofing'],
-    pricingModes: 'Fixed · Daily',
-    urgencyNote: 'Multi-day progress tracking',
-  },
-  {
-    name: 'Welder & Fabrication',
-    subcategories: ['Gate & Grill Repair', 'Railing & Shed Work', 'Hinge & Latch Welding'],
-    pricingModes: 'Fixed · Hourly',
-    urgencyNote: 'On-site inspection',
-  },
-  {
-    name: 'Pest Control',
-    subcategories: ['Cockroach & Ant Control', 'Termite Treatment', 'Mosquito & Bedbug Care'],
-    pricingModes: 'Fixed',
-    urgencyNote: 'Scheduled slots',
-  },
-  {
-    name: 'Gardener & Outdoor',
-    subcategories: ['Lawn Maintenance', 'Planting & Pruning', 'Terrace Garden Setup'],
-    pricingModes: 'Hourly · Daily',
-    urgencyNote: 'Flexible scheduling',
-  },
-  {
-    name: 'Solar & Inverter',
-    subcategories: ['Inverter & Battery Setup', 'Solar Panel Cleaning', 'Backup Wiring Check'],
-    pricingModes: 'Fixed · Inspection',
-    urgencyNote: 'Certified technicians',
-  },
-];
-
-export const providerOnboardingSteps = [
+﻿export const providerOnboardingSteps = [
   {
     step: '01',
     title: 'Personal Details',
@@ -167,7 +85,7 @@ export const categorizedFaqs: CategorizedFaq[] = [
       },
       {
         q: 'What if extra parts or materials are needed mid-job?',
-        a: 'The provider sends an Extra Material Request with item details and cost. You can review and approve or decline it directly in the app—no surprise charges.',
+        a: 'The provider sends an Extra Material Request with item details and cost. You can review and approve or decline it directly in the app, no surprise charges.',
       },
       {
         q: 'How do I confirm that work is completed properly?',
@@ -180,7 +98,7 @@ export const categorizedFaqs: CategorizedFaq[] = [
     items: [
       {
         q: 'Do I receive an invoice for my booking?',
-        a: 'Yes. Every paid booking generates an itemized invoice showing the invoice number, paid status badge, service & provider details, payment method, and labor/fee breakdown—ready to print or save as PDF.',
+        a: 'Yes. Every paid booking generates an itemized invoice showing the invoice number, paid status badge, service & provider details, payment method, and labor/fee breakdown, ready to print or save as PDF.',
       },
       {
         q: 'How do cancellations, refunds, and disputes work?',

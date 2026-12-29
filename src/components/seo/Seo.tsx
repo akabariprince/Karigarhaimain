@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useLanguage } from '../../context/LanguageContext';
 import { getSeoData, getSiteUrl } from '../../data/seo';
 import type { RouteGroup } from '../../data/routes';
 
@@ -42,6 +43,7 @@ function upsertJsonLd(id: string, data: unknown) {
 
 export function Seo({ route, noindex }: SeoProps) {
   const location = useLocation();
+  const { t } = useLanguage();
 
   useEffect(() => {
     const seo = getSeoData(location.pathname, route ?? null);
@@ -60,6 +62,8 @@ export function Seo({ route, noindex }: SeoProps) {
     upsertMeta('og:title', seo.title, 'property');
     upsertMeta('og:description', seo.description, 'property');
     upsertMeta('og:url', canonical, 'property');
+    upsertMeta('og:image', `${siteUrl}/og-image.jpg`, 'property');
+    upsertMeta('twitter:image', `${siteUrl}/og-image.jpg`);
     upsertMeta('twitter:card', 'summary_large_image');
     upsertMeta('twitter:title', seo.title);
     upsertMeta('twitter:description', seo.description);
@@ -71,7 +75,24 @@ export function Seo({ route, noindex }: SeoProps) {
       url: siteUrl,
       email: 'hello@karigarhai.com',
       telephone: '+91 9099 807 800',
+      logo: `${siteUrl}/favicon.svg`,
+      image: `${siteUrl}/og-image.jpg`,
     });
+
+    // The home page renders these questions visibly, which is what FAQPage markup requires.
+    if (location.pathname === '/') {
+      upsertJsonLd('home-faq', {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: t.home.faqs.map(({ q, a }) => ({
+          '@type': 'Question',
+          name: q,
+          acceptedAnswer: { '@type': 'Answer', text: a },
+        })),
+      });
+    } else {
+      document.head.querySelector('script[data-seo-id="home-faq"]')?.remove();
+    }
 
     upsertJsonLd('site-webpage', {
       '@context': 'https://schema.org',
@@ -85,7 +106,7 @@ export function Seo({ route, noindex }: SeoProps) {
         url: siteUrl,
       },
     });
-  }, [location.pathname, noindex, route]);
+  }, [location.pathname, noindex, route, t]);
 
   return null;
 }

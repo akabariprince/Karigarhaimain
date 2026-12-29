@@ -1,72 +1,121 @@
 import type { ComponentType } from 'react';
-import { ArrowUpRight, Mail, PhoneCall, PlayCircle } from 'lucide-react';
+import { ArrowUpRight, Mail, PhoneCall, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
+import { useCategories } from '../../hooks/useCategories';
+import {
+  PLAY_STORE_URL,
+  SUPPORT_EMAIL,
+  SUPPORT_PHONE,
+  SUPPORT_TEL,
+  WEB_APP_URL,
+  WHATSAPP_URL,
+} from '../../data/links';
 import { WhatsAppMark } from '../shared/WhatsAppMark';
+
+const linkClass =
+  'inline-block py-2 text-white/75 underline-offset-4 transition-colors hover:text-white hover:underline focus-visible:outline-white';
 
 export function Footer() {
   const { t } = useLanguage();
+  const { categories } = useCategories();
 
-  const footerLinks = {
-    [t.footer.company]: [
-      [t.nav.about, '/about'],
-      [t.nav.howItWorks, '/how-it-works'],
-      [t.nav.services, '/services'],
-      [t.nav.blog, '/blog'],
+  const groups: [string, [string, string][]][] = [
+    [
+      t.footer.company,
+      [
+        [t.nav.about, '/about'],
+        [t.nav.howItWorks, '/how-it-works'],
+        [t.nav.services, '/services'],
+        [t.nav.blog, '/blog'],
+      ],
     ],
-    [t.footer.users]: [
-      [t.nav.contact, '/contact'],
-      [t.nav.forProfessionals, '/for-professionals'],
-      [t.nav.pricing, '/pricing'],
-      [t.nav.trustAndSafety, '/trust-and-safety'],
-      [t.nav.faq, '/faq'],
+    [
+      t.footer.users,
+      [
+        [t.nav.contact, '/contact'],
+        [t.nav.forProfessionals, '/for-professionals'],
+        [t.nav.pricing, '/pricing'],
+        [t.nav.trustAndSafety, '/trust-and-safety'],
+        [t.nav.faq, '/faq'],
+      ],
     ],
-    [t.footer.legal]: [
-      ['Terms', '/terms-of-service'],
-      ['Privacy', '/privacy-policy'],
-      ['Cookies', '/cookie-policy'],
+    [
+      t.footer.legal,
+      [
+        ['Terms', '/terms-of-service'],
+        ['Privacy', '/privacy-policy'],
+        ['Cookies', '/cookie-policy'],
+      ],
     ],
-  };
+  ];
+
+  if (categories?.length) {
+    groups.unshift([
+      t.home.catEyebrow,
+      categories
+        .slice(0, 5)
+        .map((category) => [category.name, `/services?q=${encodeURIComponent(category.name)}`]),
+    ]);
+  }
+
   return (
-    <footer className="relative mt-12 border-t border-line bg-panel/60 sm:mt-20 lg:mt-24">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-5 sm:py-14 lg:px-8 lg:py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
-          <div className="space-y-6">
-            <div className="flex items-center gap-3">
-              <div>
-                <p className="font-display text-base font-semibold tracking-[0.04em]">
-                  <span className="text-text">Karigar</span>
-                  <span className="text-brand-500">Hai</span>
-                </p>
-              </div>
-            </div>
-            <p className="max-w-xl text-sm leading-7 text-muted">{t.footer.tagline}</p>
-            <div className="flex flex-wrap gap-3">
-              <IconButton href="mailto:hello@karigarhai.com" icon={Mail} label="hello@karigarhai.com" />
-              <IconButton href="tel:+919099807800" icon={PhoneCall} label="+91 9099 807 800" />
-              <IconButton href="https://wa.me/919099807800" icon={WhatsAppMark} label="WhatsApp" />
+    <footer className="bg-brand-600 text-white">
+      {/* Extra bottom padding below xl keeps the floating buttons clear of the copyright line. */}
+      <div className="mx-auto max-w-7xl px-4 pb-24 pt-14 sm:px-5 lg:px-8 lg:pt-20 xl:pb-10">
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+          <div>
+            <p className="font-display text-3xl font-bold tracking-[-0.03em]">
+              Karigar<span className="text-brand-300">Hai</span>
+            </p>
+            <p className="mt-4 max-w-md text-base leading-7 text-white/80">{t.footer.tagline}</p>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              <a
+                href={PLAY_STORE_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-brand-600 transition duration-200 hover:-translate-y-0.5 hover:bg-brand-50 focus-visible:outline-white"
+              >
+                <Play className="h-4 w-4 fill-current" />
+                {t.nav.downloadApp}
+              </a>
+              <a
+                href={WEB_APP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex h-12 items-center gap-2 rounded-full border border-white/35 px-5 text-sm font-semibold transition hover:border-white hover:bg-white/10 focus-visible:outline-white"
+              >
+                {t.home.openWebApp}
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
             </div>
           </div>
 
-          <div className="grid gap-8 sm:grid-cols-3">
-            {Object.entries(footerLinks).map(([group, links]) => (
-              <div key={group} className="space-y-4">
-                <h3 className="font-display text-xs tracking-[0.28em] text-text">{group}</h3>
-                <ul className="space-y-2 text-sm text-muted">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-4">
+            {groups.map(([group, links]) => (
+              <div key={group}>
+                <h2 className="font-display text-sm font-semibold">{group}</h2>
+                <ul className="mt-3 text-sm">
                   {links.map(([label, href]) => (
                     <li key={href}>
-                      <Link className="inline-flex items-center gap-1 transition hover:text-text" to={href}>
-                        {label} <ArrowUpRight className="h-3.5 w-3.5" />
+                      <Link className={linkClass} to={href}>
+                        {label}
                       </Link>
                     </li>
                   ))}
                 </ul>
               </div>
             ))}
-          </div>
+          </nav>
         </div>
 
-        <div className="mt-12 flex flex-col gap-3 border-t border-line pt-6 text-sm text-muted md:flex-row md:items-center md:justify-between">
+        <ul className="mt-12 flex flex-col border-y border-white/15 sm:flex-row sm:flex-wrap sm:gap-x-10 sm:py-3">
+          <ContactLink href={`mailto:${SUPPORT_EMAIL}`} icon={Mail} label={SUPPORT_EMAIL} />
+          <ContactLink href={SUPPORT_TEL} icon={PhoneCall} label={SUPPORT_PHONE} />
+          <ContactLink href={WHATSAPP_URL} icon={WhatsAppMark} label="WhatsApp" />
+        </ul>
+
+        <div className="mt-6 flex flex-col gap-2 text-sm leading-6 text-white/75 md:flex-row md:items-center md:justify-between">
           <p>{t.footer.copyright}</p>
           <p>{t.footer.madeIn}</p>
         </div>
@@ -77,14 +126,16 @@ export function Footer() {
 
 type IconComponent = ComponentType<{ className?: string }>;
 
-function IconButton({ href, icon: Icon, label }: { href: string; icon: IconComponent; label: string }) {
+function ContactLink({ href, icon: Icon, label }: { href: string; icon: IconComponent; label: string }) {
   return (
-    <a
-      href={href}
-      className="inline-flex items-center gap-2 rounded-full border border-line bg-bg px-4 py-2 text-sm text-text transition hover:-translate-y-0.5 hover:shadow-soft"
-    >
-      <Icon className="h-4 w-4" />
-      {label}
-    </a>
+    <li className="border-b border-white/15 last:border-0 sm:border-0">
+      <a
+        href={href}
+        className="inline-flex min-h-[3rem] items-center gap-2.5 text-sm font-medium transition-colors hover:text-brand-200 focus-visible:outline-white"
+      >
+        <Icon className="h-4 w-4 text-brand-300" />
+        {label}
+      </a>
+    </li>
   );
 }

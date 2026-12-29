@@ -1,19 +1,35 @@
-import { motion } from 'framer-motion';
-import { Clock3, MapPin } from 'lucide-react';
+import { Check, Clock3, MapPin } from 'lucide-react';
 import { useState } from 'react';
 import { cn } from '../../lib/cn';
 
 const radiusOptions = [
-  { km: 10, jobs: 8, scale: 0.45 },
-  { km: 20, jobs: 19, scale: 0.65 },
-  { km: 30, jobs: 34, scale: 0.82 },
-  { km: 50, jobs: 58, scale: 1 },
+  { km: 10, jobs: 8 },
+  { km: 20, jobs: 19 },
+  { km: 30, jobs: 34 },
+  { km: 50, jobs: 58 },
 ];
 
 const slots = ['Morning (9–12)', 'Afternoon (12–4)', 'Evening (4–7)'];
 
+const PX_PER_KM = 1.9;
+
+// One dot per nearby job, placed inside the ring that first covers it, so the map always matches the count.
+const jobDots = radiusOptions.flatMap(({ km, jobs }, ring) => {
+  const inner = ring === 0 ? 3 : radiusOptions[ring - 1].km;
+  const first = ring === 0 ? 0 : radiusOptions[ring - 1].jobs;
+  return Array.from({ length: jobs - first }, (_, i) => {
+    const angle = (first + i) * 2.39996;
+    const distance = inner + (km - inner) * (0.2 + 0.65 * ((i * 0.618) % 1));
+    return {
+      km,
+      x: 100 + Math.cos(angle) * distance * PX_PER_KM,
+      y: 100 + Math.sin(angle) * distance * PX_PER_KM,
+    };
+  });
+});
+
 export function ProviderRadiusDemo() {
-  const [selectedRadius, setSelectedRadius] = useState(radiusOptions[1]);
+  const [selected, setSelected] = useState(radiusOptions[1]);
   const [activeSlots, setActiveSlots] = useState<string[]>(['Morning (9–12)', 'Afternoon (12–4)']);
 
   const toggleSlot = (slot: string) => {
@@ -23,42 +39,66 @@ export function ProviderRadiusDemo() {
   };
 
   return (
-    <div className="mt-8 space-y-5">
-      {/* Radius Preset Selector + Animated Radar */}
-      <div className="rounded-[1.5rem] border border-line bg-bg p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-muted">
-            <MapPin className="h-3.5 w-3.5 text-brand-500" />
-            Coverage Radius (5–50 km)
-          </div>
-          <span className="rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-600">
-            {selectedRadius.jobs} nearby jobs
-          </span>
-        </div>
-
-        <div className="mt-4 flex items-center gap-4">
-          <div className="relative grid h-20 w-20 shrink-0 place-items-center overflow-hidden rounded-full border border-brand-200 bg-white">
-            <motion.div
-              animate={{ scale: selectedRadius.scale }}
-              transition={{ type: 'spring', stiffness: 220, damping: 20 }}
-              className="h-16 w-16 rounded-full border border-brand-400/50 bg-brand-300/20"
+    <div className="mt-8">
+      <div className="flex flex-col items-center gap-6 sm:flex-row sm:gap-8">
+        <svg viewBox="0 0 200 200" aria-hidden="true" className="w-52 shrink-0 sm:w-56">
+          {radiusOptions.map(({ km }) => (
+            <circle
+              key={km}
+              cx="100"
+              cy="100"
+              r={km * PX_PER_KM}
+              fill="none"
+              strokeDasharray="2 4"
+              className="stroke-brand-200"
             />
-            <span className="absolute h-2.5 w-2.5 rounded-full bg-brand-500 shadow-sm" />
-          </div>
+          ))}
+          <circle
+            cx="100"
+            cy="100"
+            r={50 * PX_PER_KM}
+            className="fill-brand-400/15 stroke-brand-500 transition-transform duration-500 ease-smooth"
+            vectorEffect="non-scaling-stroke"
+            strokeWidth="1.5"
+            style={{ transform: `scale(${selected.km / 50})`, transformOrigin: '100px 100px' }}
+          />
+          {jobDots.map((dot, i) => (
+            <circle
+              key={i}
+              cx={dot.x}
+              cy={dot.y}
+              r="2.6"
+              className={cn(
+                'transition-[fill,opacity] duration-500',
+                dot.km <= selected.km ? 'fill-brand-500' : 'fill-brand-300 opacity-40',
+              )}
+            />
+          ))}
+          <circle cx="100" cy="100" r="6" strokeWidth="3" className="fill-brand-600 stroke-white" />
+        </svg>
 
-          <div className="flex flex-wrap gap-2">
+        <div className="w-full">
+          <p className="flex items-center gap-2 text-sm font-medium text-muted">
+            <MapPin className="h-4 w-4 shrink-0 text-brand-500" />
+            Coverage Radius (5–50 km)
+          </p>
+          <p aria-live="polite" className="mt-2 font-display text-2xl font-semibold tracking-[-0.025em] text-text">
+            {selected.jobs} nearby jobs
+          </p>
+          <div role="group" aria-label="Coverage radius" className="mt-4 grid grid-cols-4 gap-2 sm:grid-cols-2 xl:grid-cols-4">
             {radiusOptions.map((option) => {
-              const active = option.km === selectedRadius.km;
+              const active = option.km === selected.km;
               return (
                 <button
                   key={option.km}
                   type="button"
-                  onClick={() => setSelectedRadius(option)}
+                  aria-pressed={active}
+                  onClick={() => setSelected(option)}
                   className={cn(
-                    'rounded-full border px-3 py-1.5 text-xs font-medium transition',
+                    'h-11 whitespace-nowrap rounded-full border px-2 text-sm font-semibold transition',
                     active
-                      ? 'border-brand-500 bg-brand-500 text-white shadow-sm'
-                      : 'border-line bg-white text-text hover:border-brand-300',
+                      ? 'border-brand-500 bg-brand-500 text-white'
+                      : 'border-line bg-panel text-text hover:border-brand-300 hover:text-brand-600',
                   )}
                 >
                   {option.km} km
@@ -69,27 +109,30 @@ export function ProviderRadiusDemo() {
         </div>
       </div>
 
-      {/* Weekly Availability Slots */}
-      <div className="rounded-[1.5rem] border border-line bg-bg p-4">
-        <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.22em] text-muted">
-          <Clock3 className="h-3.5 w-3.5 text-brand-500" />
+      <div className="mt-7 border-t border-line pt-6">
+        <p className="flex items-center gap-2 text-sm font-medium text-muted">
+          <Clock3 className="h-4 w-4 shrink-0 text-brand-500" />
           Daily Time Slots (Mon–Sun)
-        </div>
-        <div className="mt-3 flex flex-wrap gap-2">
+        </p>
+        <div role="group" aria-label="Daily time slots" className="mt-3 flex flex-wrap gap-2">
           {slots.map((slot) => {
             const active = activeSlots.includes(slot);
             return (
               <button
                 key={slot}
                 type="button"
+                aria-pressed={active}
                 onClick={() => toggleSlot(slot)}
                 className={cn(
-                  'rounded-xl border px-3 py-2 text-xs font-medium transition',
+                  'inline-flex h-11 items-center gap-2 rounded-full border px-4 text-sm font-medium transition',
                   active
                     ? 'border-brand-300 bg-brand-50 text-brand-600'
-                    : 'border-line bg-white text-muted hover:text-text',
+                    : 'border-line bg-panel text-muted hover:border-brand-300 hover:text-text',
                 )}
               >
+                <Check
+                  className={cn('h-4 w-4 transition-opacity', active ? 'opacity-100' : 'opacity-20')}
+                />
                 {slot}
               </button>
             );

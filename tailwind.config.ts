@@ -25,9 +25,17 @@ export default {
         sans: ['Inter', 'system-ui', 'sans-serif'],
         display: ['Inter', 'system-ui', 'sans-serif'],
       },
+      // bg-white/92 and bg-panel/92 are used across the site but 92 is not in Tailwind's default scale.
+      opacity: {
+        92: '0.92',
+      },
+      transitionTimingFunction: {
+        smooth: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
       boxShadow: {
         glow: '0 0 0 1px hsl(var(--line) / 1), 0 18px 60px rgba(7, 19, 22, 0.16)',
-        soft: '0 12px 40px rgba(7, 19, 22, 0.14)',
+        soft: '0 1px 2px rgba(7, 19, 22, 0.04), 0 10px 28px -14px rgba(7, 19, 22, 0.16)',
+        lift: '0 2px 4px rgba(7, 19, 22, 0.04), 0 24px 48px -20px rgba(7, 19, 22, 0.26)',
       },
       backgroundImage: {
         'mesh-radial':
@@ -46,11 +54,22 @@ export default {
           '0%': { transform: 'translateX(0%)' },
           '100%': { transform: 'translateX(-50%)' },
         },
+        rise: {
+          '0%': { opacity: '0', transform: 'translate3d(0, 16px, 0)' },
+          '100%': { opacity: '1', transform: 'none' },
+        },
+        gradientShift: {
+          '0%, 100%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+        },
       },
       animation: {
+        // "backwards" (not "both") so hover transforms still work once the entrance has finished.
+        rise: 'rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards',
         float: 'float 8s ease-in-out infinite',
         shimmer: 'shimmer 1.5s ease-in-out infinite',
-        marquee: 'marquee 24s linear infinite',
+        marquee: 'marquee 36s linear infinite',
+        'gradient-shift': 'gradientShift 12s ease-in-out infinite',
       },
       borderRadius: {
         '4xl': '2rem',
