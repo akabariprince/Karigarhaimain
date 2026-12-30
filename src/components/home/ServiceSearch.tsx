@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import { type FormEvent, type KeyboardEvent, useId, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '../../context/LanguageContext';
@@ -77,10 +77,12 @@ export function ServiceSearch({ categories }: { categories: ServiceCategory[] | 
       onBlur={(event) => {
         if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
       }}
-      className="relative z-20 mt-7 flex max-w-[40rem] flex-col gap-2 rounded-[1.75rem] border border-line bg-panel p-2 shadow-lift transition-[border-color,box-shadow] duration-300 focus-within:border-brand-400 focus-within:ring-4 focus-within:ring-brand-400/15 sm:flex-row sm:items-center sm:rounded-full"
+      className="relative z-20 mt-7 flex max-w-[40rem] flex-col gap-2 rounded-2xl border border-line/90 bg-white p-2 shadow-[0_14px_40px_rgba(23,87,98,0.10)] transition-[border-color,box-shadow] duration-300 focus-within:border-brand-500 focus-within:ring-4 focus-within:ring-brand-500/15 sm:flex-row sm:items-center sm:rounded-full sm:p-2"
     >
-      <label className="flex h-12 min-w-0 flex-1 items-center gap-2.5 pl-3">
-        <Search className="h-5 w-5 shrink-0 text-brand-500" />
+      <label className="flex h-11 min-w-0 flex-1 items-center gap-3 pl-1.5 sm:h-12">
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-brand-50 text-brand-500">
+          <Search className="h-4 w-4" />
+        </span>
         <span className="sr-only">{t.home.searchPlaceholder}</span>
         <input
           type="search"
@@ -104,8 +106,12 @@ export function ServiceSearch({ categories }: { categories: ServiceCategory[] | 
         />
       </label>
 
-      <Button type="submit" className="w-full shrink-0 px-5 sm:w-auto">
+      <Button
+        type="submit"
+        className="h-11 w-full shrink-0 gap-2 rounded-xl bg-gradient-to-r from-brand-500 to-brand-600 px-6 text-sm font-semibold text-white shadow-[0_8px_20px_rgba(23,87,98,0.28)] transition-all hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(23,87,98,0.36)] active:scale-[0.98] sm:h-12 sm:w-auto sm:rounded-full"
+      >
         {t.home.searchBtn}
+        <ArrowRight className="h-4 w-4" />
       </Button>
 
       <ul

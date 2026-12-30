@@ -1,36 +1,7 @@
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Clock3, ShieldCheck, Star } from 'lucide-react';
 import type { MouseEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { siteMedia } from '../../data/media';
-
-const heroCategories = [
-  {
-    name: 'Electrician',
-    image: siteMedia.electrician,
-    href: '/services?q=Electrician',
-  },
-  {
-    name: 'Plumbing',
-    image: siteMedia.plumber,
-    href: '/services?q=Plumbing',
-  },
-  {
-    name: 'AC Repair & Services',
-    image: siteMedia.ac,
-    href: '/services?q=AC%20Repair%20%26%20Services',
-  },
-  {
-    name: 'Carpenter',
-    image: siteMedia.carpenter,
-    href: '/services?q=Carpenter',
-  },
-  {
-    name: 'Home Cleaning',
-    image: siteMedia.cleaner,
-    href: '/services?q=Home%20Cleaning',
-  },
-];
 
 export function HeroStage() {
   const mouseX = useMotionValue(0);
@@ -60,68 +31,111 @@ export function HeroStage() {
       onMouseLeave={handleMouseLeave}
       className="relative mx-auto mt-4 w-full max-w-[36rem] [perspective:1200px] lg:mt-0"
     >
-      <div className="absolute -inset-4 -z-10 rounded-[3rem] bg-gradient-to-br from-brand-200/35 via-brand-50/40 to-warm/10 blur-3xl" />
+      {/* Decorative background circles */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <span className="absolute -left-4 top-6 h-36 w-36 rounded-full bg-brand-500/10 blur-xl sm:h-48 sm:w-48" />
+        <span className="absolute right-4 top-1/3 h-28 w-28 rounded-full border border-brand-400/25 bg-brand-200/20" />
+        <span className="absolute bottom-4 left-1/4 h-24 w-24 rounded-full bg-brand-400/15 blur-lg" />
+      </div>
 
       <motion.div
         style={{ rotateX, rotateY }}
-        className="grid grid-cols-2 gap-3.5 will-change-transform sm:gap-4"
+        className="grid grid-cols-2 items-center gap-3.5 will-change-transform sm:gap-4"
       >
-        {/* Left column: Electrician, Plumbing + floating trust card */}
-        <div className="space-y-3.5 sm:space-y-4">
-          {heroCategories.slice(0, 2).map((item) => (
-            <Link
-              key={item.name}
-              to={item.href}
-              className="group relative block overflow-hidden rounded-[1.75rem] border border-white/90 bg-white p-1.5 shadow-[0_20px_50px_rgba(7,19,22,0.1)]"
-            >
-              <img
-                src={item.image}
-                alt={item.name}
-                className="aspect-[4/3.8] w-full rounded-[1.4rem] object-cover object-top transition duration-500 group-hover:scale-105"
-              />
-              <span className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1 text-[11px] font-medium text-text shadow-sm backdrop-blur-md">
-                {item.name}
-              </span>
-            </Link>
-          ))}
+        {/* 1. Electrician - Rounded Box */}
+        <Link
+          to="/services?q=Electrician"
+          className="group relative block overflow-hidden rounded-[1.75rem] border border-white/90 bg-white p-1.5 shadow-[0_18px_45px_rgba(7,19,22,0.1)]"
+        >
+          <img
+            src={siteMedia.electrician}
+            alt="Electrician"
+            className="aspect-square w-full rounded-[1.35rem] object-cover object-top transition duration-500 group-hover:scale-105"
+          />
+          <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-text shadow-sm backdrop-blur-md">
+            Electrician
+          </span>
+        </Link>
 
-          <div
-            data-hero-float
-            className="space-y-2 rounded-[1.5rem] border border-white/90 bg-white/92 p-3.5 shadow-[0_16px_40px_rgba(7,19,22,0.08)] backdrop-blur-xl"
+        {/* 2. Plumbing - Circle (offset down) */}
+        <div className="flex justify-center pt-4 sm:pt-6">
+          <Link
+            to="/services?q=Plumbing"
+            className="group relative block aspect-square w-full max-w-[13.5rem] overflow-hidden rounded-full border-2 border-white bg-white p-1.5 shadow-[0_18px_45px_rgba(7,19,22,0.1)]"
           >
-            <div className="flex items-center gap-2 text-xs font-medium text-text">
-              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
-              <span>4.8+ Rated Karigars</span>
-            </div>
-            <div className="flex items-center gap-2 text-xs text-muted">
-              <Clock3 className="h-3.5 w-3.5 text-brand-500" />
-              <span>6-Digit Start OTP</span>
-            </div>
-            <div className="flex items-center gap-2 text-xs text-muted">
-              <ShieldCheck className="h-3.5 w-3.5 text-brand-500" />
-              <span>Aadhaar &amp; PAN Verified</span>
-            </div>
-          </div>
+            <img
+              src={siteMedia.plumber}
+              alt="Plumbing"
+              className="h-full w-full rounded-full object-cover object-top transition duration-500 group-hover:scale-105"
+            />
+            <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-text shadow-sm backdrop-blur-md">
+              Plumbing
+            </span>
+          </Link>
         </div>
 
-        {/* Right column: AC Repair & Services, Carpenter, Home Cleaning */}
-        <div className="space-y-3.5 pt-5 sm:space-y-4 sm:pt-7">
-          {heroCategories.slice(2, 5).map((item) => (
-            <Link
-              key={item.name}
-              to={item.href}
-              className="group relative block overflow-hidden rounded-[1.75rem] border border-white/90 bg-white p-1.5 shadow-[0_20px_50px_rgba(7,19,22,0.1)]"
-            >
-              <img
-                src={item.image}
-                alt={item.name}
-                className="aspect-[4/3.4] w-full rounded-[1.4rem] object-cover object-top transition duration-500 group-hover:scale-105"
-              />
-              <span className="absolute bottom-3 left-3 rounded-full bg-white/92 px-3 py-1 text-[11px] font-medium text-text shadow-sm backdrop-blur-md">
-                {item.name}
-              </span>
-            </Link>
-          ))}
+        {/* 3. AC Repair & Services - Circle (offset up/left) */}
+        <div className="flex justify-center -mt-2 sm:-mt-3">
+          <Link
+            to="/services?q=AC%20Repair%20%26%20Services"
+            className="group relative block aspect-square w-full max-w-[13rem] overflow-hidden rounded-full border-2 border-white bg-white p-1.5 shadow-[0_18px_45px_rgba(7,19,22,0.1)]"
+          >
+            <img
+              src={siteMedia.ac}
+              alt="AC Repair & Services"
+              className="h-full w-full rounded-full object-cover object-top transition duration-500 group-hover:scale-105"
+            />
+            <span className="absolute bottom-3 left-1/2 max-w-[85%] -translate-x-1/2 truncate rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-text shadow-sm backdrop-blur-md">
+              AC Repair
+            </span>
+          </Link>
+        </div>
+
+        {/* 4. Carpenter - Rounded Box */}
+        <Link
+          to="/services?q=Carpenter"
+          className="group relative block overflow-hidden rounded-[1.75rem] border border-white/90 bg-white p-1.5 shadow-[0_18px_45px_rgba(7,19,22,0.1)]"
+        >
+          <img
+            src={siteMedia.carpenter}
+            alt="Carpenter"
+            className="aspect-square w-full rounded-[1.35rem] object-cover object-top transition duration-500 group-hover:scale-105"
+          />
+          <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-text shadow-sm backdrop-blur-md">
+            Carpenter
+          </span>
+        </Link>
+
+        {/* 5. Home Cleaning - Rounded Box + Trust Card */}
+        <Link
+          to="/services?q=Home%20Cleaning"
+          className="group relative block overflow-hidden rounded-[1.75rem] border border-white/90 bg-white p-1.5 shadow-[0_18px_45px_rgba(7,19,22,0.1)]"
+        >
+          <img
+            src={siteMedia.cleaner}
+            alt="Home Cleaning"
+            className="aspect-square w-full rounded-[1.35rem] object-cover object-top transition duration-500 group-hover:scale-105"
+          />
+          <span className="absolute bottom-2.5 left-2.5 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-text shadow-sm backdrop-blur-md">
+            Home Cleaning
+          </span>
+        </Link>
+
+        {/* 6. Painting - Circle (offset) */}
+        <div className="flex justify-center pt-3 sm:pt-4">
+          <Link
+            to="/services?q=Painter"
+            className="group relative block aspect-square w-full max-w-[13rem] overflow-hidden rounded-full border-2 border-white bg-white p-1.5 shadow-[0_18px_45px_rgba(7,19,22,0.1)]"
+          >
+            <img
+              src={siteMedia.painter}
+              alt="Painting"
+              className="h-full w-full rounded-full object-cover object-top transition duration-500 group-hover:scale-105"
+            />
+            <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/95 px-3 py-1 text-[11px] font-semibold text-text shadow-sm backdrop-blur-md">
+              Painting
+            </span>
+          </Link>
         </div>
       </motion.div>
     </div>

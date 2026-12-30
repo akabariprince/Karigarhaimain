@@ -48,41 +48,38 @@ export function PopularCategories({ categories, failed, onRetry }: Props) {
         >
           <Link
             to={`/services?q=${encodeURIComponent(category.name)}`}
-            className="group relative flex h-full items-center justify-between gap-4 overflow-hidden rounded-[1.75rem] border border-line/80 bg-gradient-to-br from-white via-panel to-brand-50/45 p-5 shadow-[0_10px_30px_rgba(7,19,22,0.05)] transition-all duration-300 ease-smooth hover:-translate-y-1.5 hover:border-brand-300/80 hover:shadow-[0_22px_50px_rgba(16,106,117,0.13)] sm:p-6"
+            className="group relative flex h-full flex-col justify-between gap-3 overflow-hidden rounded-[1.5rem] border border-line/80 bg-gradient-to-br from-white via-panel to-brand-50/45 p-3.5 shadow-[0_10px_30px_rgba(7,19,22,0.05)] transition-all duration-300 ease-smooth hover:-translate-y-1.5 hover:border-brand-300/80 hover:shadow-[0_22px_50px_rgba(16,106,117,0.13)] sm:gap-4 sm:rounded-[1.75rem] sm:p-5"
           >
-            <div className="relative z-10 flex min-w-0 flex-1 flex-col">
-              <div className="flex items-center gap-2">
-                <h3 className="truncate font-display text-base font-semibold leading-tight tracking-[-0.025em] text-text transition-colors group-hover:text-brand-600 sm:text-lg">
-                  {category.name}
-                </h3>
-                <span className="hidden h-6 w-6 shrink-0 place-items-center rounded-full border border-line/80 bg-bg/80 text-brand-500 transition-all duration-300 group-hover:border-brand-500 group-hover:bg-brand-500 group-hover:text-white sm:grid">
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </span>
-              </div>
-              <p className="mt-2 line-clamp-2 text-[0.8125rem] leading-5 text-muted sm:text-sm sm:leading-6">
-                {category.services
-                  .slice(0, 3)
-                  .map((service) => service.name)
-                  .join(', ') || category.description}
-              </p>
-              {category.services.length > 0 ? (
-                <div className="mt-3.5">
-                  <span className="inline-flex items-center rounded-full bg-brand-50/90 px-2.5 py-0.5 text-[11px] font-semibold text-brand-600 ring-1 ring-brand-200/60">
-                    {category.services.length} {t.ui.services}
-                  </span>
-                </div>
-              ) : null}
+            {/* Top row: Category title + top-right arrow */}
+            <div className="flex items-start justify-between gap-2">
+              <h3 className="font-display text-[0.9375rem] font-semibold leading-snug tracking-[-0.02em] text-text transition-colors group-hover:text-brand-600 sm:text-lg">
+                {category.name}
+              </h3>
+              <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-line/80 bg-bg/90 text-brand-500 transition-all duration-300 group-hover:border-brand-500 group-hover:bg-brand-500 group-hover:text-white">
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </span>
             </div>
-            <div className="relative shrink-0">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -z-10 scale-110 rounded-full bg-brand-200/35 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100"
-              />
-              <CategoryImage
-                src={category.image}
-                name={category.name}
-                className="h-16 w-16 object-contain drop-shadow-[0_8px_16px_rgba(7,19,22,0.08)] transition-transform duration-500 ease-smooth group-hover:-translate-y-0.5 group-hover:scale-110 sm:h-20 sm:w-20"
-              />
+
+            {/* Bottom row: Service count pill + icon */}
+            <div className="flex items-end justify-between gap-2">
+              {category.services.length > 0 ? (
+                <span className="inline-flex shrink-0 items-center whitespace-nowrap rounded-full bg-brand-50/90 px-2.5 py-0.5 text-[11px] font-semibold text-brand-600 ring-1 ring-brand-200/60">
+                  {category.services.length} {t.ui.services}
+                </span>
+              ) : (
+                <span />
+              )}
+              <div className="relative shrink-0">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -z-10 scale-110 rounded-full bg-brand-200/35 opacity-0 blur-xl transition-opacity duration-500 group-hover:opacity-100"
+                />
+                <CategoryImage
+                  src={category.image}
+                  name={category.name}
+                  className="h-11 w-11 object-contain drop-shadow-[0_8px_16px_rgba(7,19,22,0.08)] transition-transform duration-500 ease-smooth group-hover:-translate-y-0.5 group-hover:scale-110 sm:h-16 sm:w-16"
+                />
+              </div>
             </div>
           </Link>
         </li>

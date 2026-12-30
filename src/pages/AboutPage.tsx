@@ -58,26 +58,24 @@ export default function AboutPage() {
         title={t.pages.about.title}
         description={t.pages.about.desc}
         visual={
-          <div className="grid h-[22rem] grid-cols-[1.15fr_1fr] grid-rows-2 gap-3 sm:h-[31rem] sm:gap-4">
-            <Photo
-              src={siteMedia.electrician}
-              alt="Verified electrician"
-              priority
-              sizes="(min-width: 1024px) 300px, 50vw"
-              className="row-span-2 h-full w-full rounded-[2rem] object-cover object-top"
-            />
-            <Photo
-              src={siteMedia.painter}
-              alt="Skilled painter"
-              sizes="(min-width: 1024px) 260px, 45vw"
-              className="h-full w-full rounded-[2rem] object-cover object-top"
-            />
-            <Photo
-              src={siteMedia.gardener}
-              alt="Home gardener"
-              sizes="(min-width: 1024px) 260px, 45vw"
-              className="h-full w-full rounded-[2rem] object-cover object-top"
-            />
+          <div className="grid grid-cols-3 gap-3 sm:gap-4">
+            {[
+              [siteMedia.electrician, 'Verified electrician'],
+              [siteMedia.plumber, 'Verified plumber'],
+              [siteMedia.ac, 'AC technician'],
+              [siteMedia.carpenter, 'Skilled carpenter'],
+              [siteMedia.cleaner, 'Home cleaning professional'],
+              [siteMedia.painter, 'Skilled painter'],
+            ].map(([src, alt], idx) => (
+              <Photo
+                key={alt}
+                src={src}
+                alt={alt}
+                priority={idx < 3}
+                sizes="(min-width: 1024px) 180px, 30vw"
+                className="aspect-square w-full rounded-2xl object-cover object-top shadow-soft sm:rounded-[1.5rem]"
+              />
+            ))}
           </div>
         }
       >

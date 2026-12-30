@@ -13,12 +13,12 @@ const ALL = 'All';
 const filters = [ALL, ...new Set(blogArticles.map((post) => post.category))];
 
 const photos = [
-  siteMedia.painter,
-  siteMedia.electrician,
-  siteMedia.gardener,
-  siteMedia.plumber,
-  siteMedia.cleaner,
-  siteMedia.team,
+  siteMedia.flowStep1,
+  siteMedia.flowStep2,
+  siteMedia.flowStep3,
+  siteMedia.flowStep4,
+  siteMedia.flowStep5,
+  siteMedia.flowStep6,
 ];
 const photoFor = (post: BlogPost) => photos[blogArticles.indexOf(post) % photos.length];
 

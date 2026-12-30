@@ -15,7 +15,6 @@ import {
 } from 'lucide-react';
 import { AppShowcase } from '../components/home/AppShowcase';
 import { FaqAccordion } from '../components/home/FaqAccordion';
-import { HeroStage } from '../components/home/HeroStage';
 import { HowItWorksSteps } from '../components/home/HowItWorksSteps';
 import { LifecycleShowcase } from '../components/home/LifecycleShowcase';
 import { PopularCategories } from '../components/home/PopularCategories';
@@ -54,6 +53,15 @@ const heroBubbles = [
   { left: '82%', top: '74%', size: 13, duration: 7.5, delay: 0.2 },
   { left: '90%', top: '42%', size: 7, duration: 5.4, delay: 1.5 },
   { left: '22%', top: '14%', size: 6, duration: 6.8, delay: 2.0 },
+];
+
+const floatingHeroCircles = [
+  { name: 'Electrician', image: siteMedia.electrician, href: '/services?q=Electrician', pos: 'left-4 top-24 lg:left-8 lg:top-28', size: 'h-20 w-20 xl:h-24 xl:w-24' },
+  { name: 'Plumbing', image: siteMedia.plumber, href: '/services?q=Plumbing', pos: 'right-4 top-24 lg:right-8 lg:top-28', size: 'h-20 w-20 xl:h-24 xl:w-24' },
+  { name: 'AC Repair', image: siteMedia.ac, href: '/services?q=AC%20Repair%20%26%20Services', pos: 'left-2 top-1/2 -translate-y-1/2 xl:left-6', size: 'h-24 w-24 xl:h-28 xl:w-28' },
+  { name: 'Carpenter', image: siteMedia.carpenter, href: '/services?q=Carpenter', pos: 'right-2 top-1/2 -translate-y-1/2 xl:right-6', size: 'h-24 w-24 xl:h-28 xl:w-28' },
+  { name: 'Home Cleaning', image: siteMedia.cleaner, href: '/services?q=Home%20Cleaning', pos: 'left-10 bottom-10 xl:left-16', size: 'h-24 w-24 xl:h-28 xl:w-28' },
+  { name: 'Painting', image: siteMedia.painter, href: '/services?q=Painter', pos: 'right-10 bottom-10 xl:right-16', size: 'h-24 w-24 xl:h-28 xl:w-28' },
 ];
 
 export default function HomePage() {
@@ -110,31 +118,75 @@ export default function HomePage() {
             />
           ))}
         </div>
+        {/* Desktop floating circular category bubbles around centered hero */}
+        <div className="pointer-events-none absolute inset-0 hidden lg:block">
+          {floatingHeroCircles.map((item, idx) => (
+            <motion.div
+              key={item.name}
+              animate={{ y: [0, idx % 2 === 0 ? -10 : 10, 0] }}
+              transition={{ duration: 5 + idx * 0.6, repeat: Infinity, ease: 'easeInOut' }}
+              className={cn('pointer-events-auto absolute', item.pos)}
+            >
+              <Link to={item.href} className="group relative block">
+                <div
+                  className={cn(
+                    'overflow-hidden rounded-full border-2 border-white bg-white p-1 shadow-[0_18px_45px_rgba(7,19,22,0.12)] transition-transform duration-300 group-hover:scale-105',
+                    item.size,
+                  )}
+                >
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="h-full w-full rounded-full object-cover object-top"
+                  />
+                </div>
+                <span className="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-line/80 bg-white px-2.5 py-0.5 text-[11px] font-semibold text-text shadow-sm">
+                  {item.name}
+                </span>
+              </Link>
+            </motion.div>
+          ))}
+        </div>
+
         <div
           className={cn(
             container,
-            'grid items-center gap-10 pb-12 pt-28 sm:pb-16 sm:pt-32 lg:grid-cols-[1.08fr_0.92fr] lg:gap-14 lg:pb-20',
+            'relative z-10 flex flex-col items-center pb-12 pt-24 text-center sm:pb-16 sm:pt-28 lg:pb-24 lg:pt-32',
           )}
         >
-        <div className="min-w-0 animate-rise">
-          <p className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-panel py-1.5 pl-2.5 pr-3.5 text-sm font-semibold text-brand-600">
-            <BadgeCheck className="h-4 w-4 shrink-0 text-brand-500" />
-            {t.home.heroBadge}
-          </p>
+          {/* Top social-proof avatar pill */}
+          <div className="inline-flex items-center gap-3 rounded-full border border-line/90 bg-white/95 py-1.5 pl-2 pr-4 shadow-[0_10px_30px_rgba(7,19,22,0.06)] backdrop-blur-md">
+            <div className="flex -space-x-2">
+              {[siteMedia.electrician, siteMedia.plumber, siteMedia.cleaner].map((src, i) => (
+                <img
+                  key={i}
+                  src={src}
+                  alt="Verified Karigar"
+                  className="h-7 w-7 rounded-full border-2 border-white object-cover object-top"
+                />
+              ))}
+            </div>
+            <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-600 sm:text-sm">
+              <BadgeCheck className="h-4 w-4 shrink-0 text-brand-500" />
+              {t.home.heroBadge}
+            </span>
+          </div>
 
-          <h1 className="mt-5 font-display text-[clamp(1.85rem,9.2vw,3.5rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-text lg:text-[clamp(2.75rem,4.4vw,3.9rem)]">
-            <span className="block">{t.home.heroTitle1}</span>
-            <span className="block text-brand-500">{t.home.heroTitle2}</span>
-            <span className="block">{t.home.heroTitle3}</span>
+          <h1 className="mt-6 max-w-3xl font-display text-[clamp(2rem,8.5vw,4.1rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-text">
+            <span>{t.home.heroTitle1} </span>
+            <span className="text-brand-500">{t.home.heroTitle2} </span>
+            <span>{t.home.heroTitle3}</span>
           </h1>
 
-          <p className="mt-5 max-w-[34rem] text-base leading-7 text-muted sm:text-lg sm:leading-8">
+          <p className="mt-5 max-w-[38rem] text-base leading-7 text-muted sm:text-lg sm:leading-8">
             {t.home.heroCopy}
           </p>
 
-          <ServiceSearch categories={categories} />
+          <div className="w-full max-w-[40rem]">
+            <ServiceSearch categories={categories} />
+          </div>
 
-          <div className="mt-5 flex min-h-[2.25rem] flex-wrap items-center gap-2 text-sm">
+          <div className="mt-5 flex min-h-[2.25rem] flex-wrap items-center justify-center gap-2 text-sm">
             {categories?.length ? (
               <>
                 <span className="mr-1 font-semibold text-text">{t.home.popular}</span>
@@ -151,17 +203,34 @@ export default function HomePage() {
             ) : null}
           </div>
 
-          <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+          {/* Mobile & tablet circular category strip */}
+          <div className="mt-8 grid w-full max-w-md grid-cols-3 gap-4 lg:hidden">
+            {floatingHeroCircles.map((item) => (
+              <Link
+                key={item.name}
+                to={item.href}
+                className="group flex flex-col items-center gap-1.5"
+              >
+                <div className="h-20 w-20 overflow-hidden rounded-full border-2 border-white bg-white p-1 shadow-[0_12px_30px_rgba(7,19,22,0.1)] transition group-hover:scale-105 sm:h-24 sm:w-24">
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="h-full w-full rounded-full object-cover object-top"
+                  />
+                </div>
+                <span className="text-xs font-medium text-text">{item.name}</span>
+              </Link>
+            ))}
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-muted sm:text-sm">
             {t.home.trustPills.map((item) => (
-              <li key={item} className="inline-flex items-center gap-1.5">
+              <span key={item} className="inline-flex items-center gap-1.5">
                 <Check className="h-4 w-4 text-brand-500" />
                 {item}
-              </li>
+              </span>
             ))}
-          </ul>
-        </div>
-
-        <HeroStage />
+          </div>
         </div>
       </section>
 

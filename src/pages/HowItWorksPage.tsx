@@ -36,12 +36,12 @@ import { handleTabKeys } from '../lib/tabKeys';
 const stepIcons = [LayoutGrid, Camera, CalendarClock, MapPin, ClipboardCheck];
 
 const journey = [
-  ['Mobile OTP Sign-In', 'Choose Customer or Service Provider, verify your mobile number with a 6-digit OTP, and pin your address.', siteMedia.cleaner],
-  ['Post a 5-Step Job', 'Pick a category, add photos & urgency (Flexible to Emergency), set Fixed/Hourly/Daily budget, and pin the site.', siteMedia.painter],
-  ['Compare Applications', 'Review nearby bids with labor, inspection fee, warranty & ratings. Negotiate or chat 1-on-1 before accepting.', siteMedia.electrician],
-  ['Start with 6-Digit OTP', 'Online checkout unlocks a unique 6-digit Start OTP. Share it on-site when your provider arrives to start work.', siteMedia.plumber],
-  ['Track Work & Materials', 'Follow progress updates in real time and approve or decline any mid-job extra material requests.', siteMedia.gardener],
-  ['Photo Approval & Invoice', 'Inspect after-work completion photos, rate your karigar, and download your itemized PDF invoice.', siteMedia.team],
+  ['Mobile OTP Sign-In', 'Choose Customer or Service Provider, verify your mobile number with a 6-digit OTP, and pin your address.', siteMedia.flowStep1],
+  ['Post a 5-Step Job', 'Pick a category, add photos & urgency (Flexible to Emergency), set Fixed/Hourly/Daily budget, and pin the site.', siteMedia.flowStep2],
+  ['Compare Applications', 'Review nearby bids with labor, inspection fee, warranty & ratings. Negotiate or chat 1-on-1 before accepting.', siteMedia.flowStep3],
+  ['Start with 6-Digit OTP', 'Online checkout unlocks a unique 6-digit Start OTP. Share it on-site when your provider arrives to start work.', siteMedia.flowStep4],
+  ['Track Work & Materials', 'Follow progress updates in real time and approve or decline any mid-job extra material requests.', siteMedia.flowStep5],
+  ['Photo Approval & Invoice', 'Inspect after-work completion photos, rate your karigar, and download your itemized PDF invoice.', siteMedia.flowStep6],
 ];
 
 export default function HowItWorksPage() {
